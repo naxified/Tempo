@@ -108,3 +108,17 @@
 .zstars i { width: 15px; height: 15px; background: var(--gold); -webkit-mask: var(--star) center / contain no-repeat; mask: var(--star) center / contain no-repeat; }
 .zstars.sm i { width: 12px; height: 12px; }
 .t { --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'/%3E%3C/svg%3E"); }
+/* ---------- footer ---------- */
+.t .ftr { background: #0E0E0E; color: #FFFFFF; padding: 110px 0 36px; }
+.t .ftr .logo .mark { color: #FFFFFF; --mark-ink: #0E0E0E; }
+.t .ftr .logo .word { color: #FFFFFF; }
+.t .ftr ul a:hover { color: #FF8A6E; }
+.t .social a:hover { background: var(--hot); color: #FFFFFF; }
+.t .ftr h5 { font-family: var(--zm); }
+.t .ftr-word { font-family: var(--zd); font-stretch: normal; font-weight: 400; font-size: min(30vw, 460px); letter-spacing: -0.01em; line-height: .8; text-transform: uppercase; color: var(--hot); margin: 90px 0 30px; }
+.t .ftr-word::after { content: ""; }
+.t .concept { color: rgba(255, 255, 255, .38); }
+
+/* overlays */
+.t .drawer, .t .search { font-family: var(--zf); }
+.t .mnav nav a { font-family: var(--zd); font-stretch: normal; font-weight: 400; text-transform: uppercase; letter-spacing: 0; font-size: 40px; }
