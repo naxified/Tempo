@@ -1,4 +1,4 @@
-import { Segmented } from "@/components/modules/Home/Club/Segmented";
+import { Segmented } from "@/components/shared/Segmented";
 import { FREQS } from "@/data/flavors";
 import { money2 } from "@/lib/money";
 import { clubPrice, packById } from "@/lib/pricing";

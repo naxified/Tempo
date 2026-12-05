@@ -10,7 +10,7 @@ import { clubPrice, packById } from "@/lib/pricing";
 import type { FlavorId } from "@/types/flavor.types";
 import { ClubRows } from "./ClubRows";
 import { Fridge } from "./Fridge";
-import { Segmented } from "./Segmented";
+import { Segmented } from "@/components/shared/Segmented";
 
 /** Build a mixed box of 12 or 24, pick how often it comes, and add it to the cart at 20% off. */
 export function FridgeClub() {
