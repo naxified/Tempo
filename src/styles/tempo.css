@@ -701,3 +701,29 @@
 .xn-p { margin-top: 28px; max-width: 46ch; font-size: 17px; line-height: 1.6; color: var(--mu); }
 .xn-can { border-radius: 36px; aspect-ratio: 4 / 4.6; }
 
+/* nutrition */
+.xu { padding: 60px 0 110px; }
+.xu-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 70px; align-items: center; }
+.xu-copy .zhead-p { margin-top: 22px; padding: 0; }
+.xu-facts { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.xu-facts li { padding: 22px 18px 0 0; }
+.xu-facts li + li { padding-left: 18px; border-left: 1px solid var(--line); }
+.xu-facts b { display: block; font-family: var(--zd); font-weight: 400; font-size: 52px; line-height: 1; }
+.xu-facts span { display: block; margin-top: 8px; font-size: 14px; color: var(--mu); }
+.xu-label { padding: 26px 28px; border-radius: 24px; background: #FFFFFF; color: #0E0E0E; box-shadow: 0 0 0 1.5px #0E0E0E; font-size: 14px; }
+.xu-label h3 { font-size: 38px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; padding-bottom: 8px; border-bottom: 1px solid #0E0E0E; }
+.xu-serv { padding: 8px 0; display: grid; gap: 2px; border-bottom: 9px solid #0E0E0E; }
+.xu-serv b { display: flex; justify-content: space-between; font-weight: 700; }
+.xu-cal { display: flex; justify-content: space-between; align-items: flex-end; padding: 8px 0; border-bottom: 5px solid #0E0E0E; }
+.xu-cal span { display: grid; }
+.xu-cal small { font-size: 12px; font-weight: 600; }
+.xu-cal span b { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+.xu-cal > b { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.xu-dv { padding: 6px 0; text-align: right; font-size: 12px; font-weight: 700; border-bottom: 1px solid #0E0E0E; }
+.xu-label dl > div { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(14, 14, 14, .3); }
+.xu-label dl > div.in dt { padding-left: 16px; }
+.xu-label dl > div.in2 dt { padding-left: 32px; }
+.xu-label dl > div.thick { border-bottom: 9px solid #0E0E0E; }
+.xu-label dd { font-weight: 700; }
+.xu-foot { margin-top: 12px; font-size: 11.5px; color: var(--mu2); }
+
