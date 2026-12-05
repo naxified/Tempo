@@ -7,13 +7,27 @@ import { money, money2 } from "@/lib/money";
 import { flavorHref } from "@/lib/nav";
 import type { Flavor } from "@/types/flavor.types";
 
-/** One can on its splash colour, with a giant flavor word behind it and a quick add. */
-export function FlavorCard({ flavor: f, index }: { flavor: Flavor; index: number }) {
+/**
+ * One can on its splash colour, with a giant flavor word behind it and a quick add.
+ * With `onOpen` the card swaps the flavor in place instead of loading its page.
+ */
+export function FlavorCard({ flavor: f, index, onOpen }: { flavor: Flavor; index: number; onOpen?: (id: Flavor["id"]) => void }) {
   const pack = PACKS[1];
   const style = { "--bg": f.sbg, "--gl": f.sgl, "--d": `${(index % 3) * 0.07}s`, "--fl": f.fl } as CSSProperties;
   return (
     <article className="zc rv" style={style}>
-      <Link className="zc-link" href={flavorHref(f.id)} aria-label={`${f.name}, view flavor`} />
+      <Link
+        className="zc-link"
+        href={flavorHref(f.id)}
+        aria-label={`${f.name}, view flavor`}
+        onClick={
+          onOpen &&
+          ((e) => {
+            e.preventDefault();
+            onOpen(f.id);
+          })
+        }
+      />
       <div className="zc-shot">
         <span className="zc-w" aria-hidden="true">
           {BIG_WORD[f.id]}
