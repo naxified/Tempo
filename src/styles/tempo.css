@@ -568,3 +568,18 @@
   .z.static .zm-film { height: 640px; }
   .z.static .zm-clock { top: 24px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .zl > span, .zs-in { animation: none; }
+  .zrv-track { animation: none; }
+}
+/* short desktop windows: keep the hero inside the screen */
+@media (min-width: 761px) and (max-height: 820px) {
+  .zs-hero { padding-top: 100px; }
+  .zs-h { margin-top: 14px; font-size: min(7vw, 14vh); }
+  .zs-p { margin-top: 14px; font-size: 16.5px; }
+  .zs-ctas { margin-top: 22px; }
+  .zs-trust { margin-top: 20px; }
+}
+@media (min-width: 761px) and (max-height: 640px) {
+  .zs-proof { display: none; }
+}
