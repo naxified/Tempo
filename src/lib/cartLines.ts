@@ -1,4 +1,5 @@
 import { FLAVOR_BY_ID, FREE_SHIP } from "@/data/flavors";
+import type { SyncLine } from "@/types/order.types";
 import { clubPrice, packById } from "@/lib/pricing";
 import type { AddOptions, CartLine } from "@/types/cart.types";
 import type { FlavorId } from "@/types/flavor.types";
@@ -46,4 +47,15 @@ export function shipping(subtotal: number) {
 export function cleanCart(saved: unknown): CartLine[] {
   if (!Array.isArray(saved)) return [];
   return saved.filter((l): l is CartLine => !!l && typeof l === "object" && typeof l.key === "string" && l.id in FLAVOR_BY_ID && l.qty > 0);
+}
+
+/** The browser cart as the API wants it. Prices are left out: the API prices every line itself. */
+export function toSyncLines(cart: CartLine[]): SyncLine[] {
+  return cart.map((l): SyncLine => {
+    if (l.bundle) return { bundle: l.bundle, quantity: l.qty, everyWeeks: l.sub };
+    if (l.picks?.length) {
+      return { picks: l.picks.map((p) => ({ flavorSlug: p.id, quantity: p.qty })), packSize: l.pack === 24 ? 24 : 12, quantity: l.qty, everyWeeks: l.sub };
+    }
+    return { flavorSlug: l.id, packSize: l.pack, quantity: l.qty, everyWeeks: l.sub };
+  });
 }
