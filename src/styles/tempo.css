@@ -268,6 +268,25 @@
 .zc-add:hover { transform: scale(1.04); background: var(--bg); }
 .zc-add.done { background: #1F7A3A; }
 
+/* ---------- 3. method film (black) ---------- */
+.zm { position: relative; height: 320vh; background: #0E0E0E; color: #FFFFFF; --tx: #FFFFFF; --mu: rgba(255, 255, 255, .72); --mu2: rgba(255, 255, 255, .5); --acc: var(--hot); }
+.zm .zk { color: rgba(255, 255, 255, .7); }
+.zm .zh2 em { color: rgba(255, 255, 255, .45); }
+.zm-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.zm-top { position: absolute; left: 0; right: 0; top: 0; padding-top: 120px; text-align: center; z-index: 2; }
+.zm-film { position: absolute; inset: 0; border-radius: 32px; overflow: hidden; background: #000; color: #FFFFFF; transform-origin: 50% 60%; will-change: transform; }
+.zm-film video { width: 100%; height: 100%; object-fit: cover; }
+.zm-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .4), transparent 30%, transparent 45%, rgba(0, 0, 0, .82)); }
+.zm-clock { position: absolute; left: var(--zg); bottom: 64px; display: grid; gap: 6px; }
+.zm-clock .zk { color: rgba(255, 255, 255, .72); }
+.zm-time { font-family: var(--zd); font-size: clamp(96px, 13vw, 210px); font-weight: 400; line-height: .86; font-variant-numeric: tabular-nums; }
+.zm-unit { font-size: 15px; color: rgba(255, 255, 255, .72); }
+.zm-steps { position: absolute; right: var(--zg); bottom: 64px; width: min(820px, 58%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.zm-steps li { padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .3); }
+.zm-steps span { font-family: var(--zm); font-size: 12px; letter-spacing: .12em; color: #FF8A6E; }
+.zm-steps b { display: block; margin-top: 12px; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+.zm-steps p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, .74); }
+
 /* ---------- footer ---------- */
 .t .ftr { background: #0E0E0E; color: #FFFFFF; padding: 110px 0 36px; }
 .t .ftr .logo .mark { color: #FFFFFF; --mark-ink: #0E0E0E; }
