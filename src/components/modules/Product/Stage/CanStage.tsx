@@ -28,7 +28,12 @@ export function CanStage({ flavor: f, view, onView, top }: { flavor: Flavor; vie
 
   return (
     <div className="xp-left">
-      <div className={`xp-stage ${view > 0 ? "photo" : ""}`} ref={stage}>
+      <div
+        className={`xp-stage ${view > 0 ? "photo" : ""}`}
+        ref={stage}
+        tabIndex={view > 0 ? -1 : 0}
+        aria-label={view > 0 ? undefined : `Tempo ${f.name} can. Use the arrow keys to turn it.`}
+      >
         <div className="xp-shots" aria-hidden="true">
           {FLAVORS.map((x) => (
             <img key={x.id} className="xp-shot" src={x.img.splash} alt="" style={{ opacity: x.id === f.id ? 1 : 0 }} />

@@ -91,11 +91,19 @@ export function useCanSpin(
       s.vel = Math.max(-14, Math.min(14, s.vel));
       el.classList.remove("grab");
     };
+    // Arrow keys give the can a flick, like a short drag.
+    const key = (e: KeyboardEvent) => {
+      if (photoRef.current || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+      e.preventDefault();
+      s.vel = e.key === "ArrowLeft" ? -6 : 6;
+    };
+    el.addEventListener("keydown", key);
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", up);
     el.addEventListener("pointercancel", up);
     return () => {
+      el.removeEventListener("keydown", key);
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);
