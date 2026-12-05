@@ -29,7 +29,10 @@ export function useCheckout(cart: CartLine[], code: string | null, onPlaced: () 
     const parsed = checkoutSchema.safeParse({ ...form, discountCode: code ?? undefined });
     if (!parsed.success) {
       const issue = parsed.error.issues[0];
-      setInvalid((issue?.path[0] as keyof CheckoutForm) ?? null);
+      const field = (issue?.path[0] as keyof CheckoutForm) ?? null;
+      setInvalid(field);
+      // On a phone the first bad field can be a screen away from the button, so take the shopper to it.
+      if (field) document.getElementById(`co-${field}`)?.focus();
       setError(issue?.message ?? "Please check the form.");
       return;
     }
