@@ -54,7 +54,7 @@ export function ProductView({ initial }: { initial: FlavorId }) {
   const label = done ? "Added to cart" : choice.sub ? "Start Fridge Club" : "Add to cart";
 
   return (
-    <div className="z">
+    <div className="z xp">
       <section className="xp-top" ref={top} style={{ backgroundColor: f.sbg }} aria-labelledby="xp-h">
         <div className="wrap xp-grid">
           <CanStage flavor={f} view={view} onView={setView} top={top} />
