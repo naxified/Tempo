@@ -1,0 +1,370 @@
+/* Checkout and order pages: plain white pages in the Tempo type, with grey cards like the buy box. */
+
+.pg {
+  padding: 168px 0 120px;
+}
+.pg-head {
+  margin-bottom: 44px;
+  max-width: 760px;
+}
+.pg-head h1 {
+  margin-top: 16px;
+  font-family: var(--zd);
+  font-weight: 400;
+  font-size: clamp(56px, 7vw, 112px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.pg-head p {
+  margin-top: 16px;
+  color: var(--mu);
+  max-width: 56ch;
+  font-size: 17px;
+}
+
+/* form fields */
+.fld {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.fld input,
+.fld select,
+.code-row input {
+  width: 100%;
+  height: 56px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  padding: 0 18px;
+  font-size: 15.5px;
+  background: #fff;
+  outline: 0;
+  transition: border-color 0.2s var(--ez);
+}
+.fld input:focus,
+.fld select:focus,
+.code-row input:focus {
+  border-color: var(--ink);
+}
+.fld [aria-invalid="true"],
+.code-row [aria-invalid="true"] {
+  border-color: var(--hot);
+}
+.form-err {
+  color: var(--hot);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+/* checkout */
+.co {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.co form > .zb {
+  margin-top: 22px;
+}
+.co-card {
+  border-radius: 28px;
+  background: var(--g1);
+  padding: 30px;
+}
+.co-card + .co-card {
+  margin-top: 14px;
+}
+.co-card h3,
+.co-sum h3 {
+  font-family: var(--zm);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mu);
+}
+.co-row-3 {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 10px;
+}
+.co-note {
+  font-size: 14px;
+  color: var(--mu2);
+  margin-top: 14px;
+}
+.code-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.code-row .zb {
+  height: 56px;
+  flex: none;
+}
+.code-ok {
+  margin-top: 14px;
+  font-weight: 600;
+}
+.text-link {
+  margin-top: 8px;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--mu);
+}
+
+.co-sum {
+  position: sticky;
+  top: 132px;
+  border-radius: 28px;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  padding: 28px 30px;
+}
+.co-line {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.co-line .th {
+  position: relative;
+  width: 64px;
+  height: 72px;
+  border-radius: 14px;
+  background: var(--c);
+  display: grid;
+  place-items: end center;
+}
+.co-line .th img {
+  height: 64px;
+  width: auto;
+  transform: translateY(4px);
+}
+.co-line .th .qty-dot {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  padding: 0 6px;
+}
+.co-line b {
+  font-weight: 600;
+}
+.co-line .opt {
+  font-size: 13px;
+  color: var(--mu2);
+  margin-top: 2px;
+}
+.co-line .pr {
+  font-weight: 600;
+}
+.co-tot {
+  display: grid;
+  gap: 8px;
+  padding: 18px 0 4px;
+  font-size: 15px;
+}
+.co-tot div {
+  display: flex;
+  justify-content: space-between;
+}
+.co-tot .save {
+  color: var(--hot);
+  font-weight: 600;
+}
+.co-tot .grand {
+  font-family: var(--zd);
+  font-size: 34px;
+  text-transform: uppercase;
+  padding-top: 14px;
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+/* empty cart and thank-you */
+.co-empty {
+  text-align: center;
+  padding: 100px 24px;
+  border-radius: 32px;
+  background: var(--g1);
+}
+.co-empty b {
+  display: block;
+  font-family: var(--zd);
+  font-size: 56px;
+  text-transform: uppercase;
+  line-height: 0.95;
+}
+.co-empty p {
+  margin: 10px 0 26px;
+  color: var(--mu);
+}
+.placed {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 40px;
+}
+.placed .ei {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--hot);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+}
+.placed h1 {
+  font-family: var(--zd);
+  font-size: clamp(52px, 6vw, 88px);
+  text-transform: uppercase;
+  line-height: 0.92;
+}
+.placed p {
+  color: var(--mu);
+  margin-top: 14px;
+}
+
+/* order card */
+.ord {
+  border-radius: 28px;
+  background: var(--g1);
+  padding: 30px;
+}
+.ord-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  align-items: center;
+}
+.ord-top b {
+  font-family: var(--zd);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1;
+}
+.ord-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: var(--zm);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: #d7ff3a;
+  color: var(--ink);
+}
+.ord-pill.cancelled {
+  background: #fde4df;
+  color: var(--hot);
+}
+.ord-pill.delivered {
+  background: var(--ink);
+  color: #fff;
+}
+.ord-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.ord-meta span {
+  display: block;
+  font-family: var(--zm);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mu2);
+}
+.ord-meta p {
+  font-size: 15px;
+  margin-top: 4px;
+}
+.ord-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 6px 0 22px;
+}
+.ord-steps li {
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--mu2);
+}
+.ord-steps li i {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--g2);
+}
+.ord-steps li.done i,
+.ord-steps li.current i {
+  background: var(--ink);
+}
+.ord-steps li.current i {
+  background: var(--hot);
+}
+.ord-steps li.done,
+.ord-steps li.current {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ord .co-line {
+  grid-template-columns: 1fr auto;
+}
+.lookup {
+  max-width: 760px;
+}
+.lookup .fld {
+  grid-template-columns: 1fr 1fr;
+}
+.lookup .fld .zb,
+.lookup .fld .form-err {
+  grid-column: 1 / -1;
+}
+.lookup + .ord {
+  margin-top: 22px;
+  max-width: 760px;
+}
+
+@media (max-width: 960px) {
+  .co {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .co-sum {
+    position: static;
+    order: -1;
+  }
+}
+@media (max-width: 760px) {
+  .pg {
+    padding: 130px 0 80px;
+  }
+  .co-card,
+  .ord,
+  .co-sum {
+    padding: 22px;
+  }
+  .co-row-3,
+  .lookup .fld,
+  .ord-meta {
+    grid-template-columns: 1fr;
+  }
+  .ord-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}

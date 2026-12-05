@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "@/styles/tempo-base.css";
 import "@/styles/tempo.css";
+import "@/styles/tempo-pages.css";
 import { Footer } from "@/components/modules/Layout/Footer";
 import { SiteShell } from "@/components/modules/Layout/SiteShell";
 import { brand, display, labelMono, mono, sans } from "@/lib/fonts";
