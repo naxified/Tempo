@@ -1,0 +1,14 @@
+/* Tempo v5 "splash": product-ad look from the user's references. Each flavour owns a saturated colour and a real
+   liquid splash; the can stands in the splash; giant Anton words sit in the backdrop. The rest of the page is white.
+   Fictional brand, design concept. */
+.t {
+  --hot: #E4321B; --ink0: #0E0E0E; --g1: #F3F3F2; --g2: #E7E7E6; --gold: #FFB21F;
+  --zf: var(--font-geist), "Geist", "Inter", "Helvetica Neue", Arial, sans-serif; --zm: var(--font-geist-mono), "Geist Mono", ui-monospace, Menlo, monospace;
+  --zd: var(--font-anton), "Anton", "Archivo", Impact, "Arial Narrow", sans-serif;
+  --zg: 56px; --ez: cubic-bezier(.16, 1, .3, 1);
+  --tx: #0E0E0E; --mu: rgba(14, 14, 14, .64); --mu2: rgba(14, 14, 14, .42); --line: rgba(14, 14, 14, .1); --ink: #0E0E0E; --paper: #FFFFFF; --acc: var(--hot);
+  background: #FFFFFF; color: var(--tx); font-family: var(--zf); letter-spacing: -0.005em;
+}
+/* white type on colour */
+.t .wrap { max-width: none; padding: 0 var(--zg); }
+.t :focus-visible { outline-color: var(--hot); }
