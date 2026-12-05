@@ -401,6 +401,27 @@
 .zq-can img { height: 34px; width: auto; }
 .zsample { margin-top: 28px; text-align: center; font-size: 13px; color: var(--mu2); }
 
+/* ---------- 8. offer: one more splash shot ---------- */
+.zo { padding: 0 0 120px; }
+.zo-box { --tx: #FFFFFF; --mu: rgba(255, 255, 255, .76); --mu2: rgba(255, 255, 255, .52); --ink: #FFFFFF; --paper: #0E0E0E; --acc: #FFFFFF;
+  position: relative; height: 620px; padding: 0 72px; border-radius: 40px; display: flex; align-items: center; overflow: hidden; isolation: isolate; background: #160701; color: #FFFFFF; }
+.zo-sp { position: absolute; top: 0; right: -40px; height: 100%; width: auto; aspect-ratio: 16 / 9; object-fit: cover; z-index: -2; }
+.zo-can { position: absolute; left: calc(100% + 40px - 620px * 16 / 9 / 2); bottom: calc(620px * .13 - 8px); height: 60%; width: auto; transform: translateX(-50%); z-index: -1; filter: drop-shadow(0 22px 22px rgba(0, 0, 0, .45)); transition: transform 1.2s var(--ez); }
+.zo-box:hover .zo-can { transform: translateX(-50%) translateY(-10px) rotate(-3deg); }
+.zo-box::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, #160701 0%, #160701 30%, rgba(22, 7, 1, .7) 44%, transparent 60%); }
+.zo-copy { position: relative; max-width: 560px; }
+.zo .zk { color: rgba(255, 255, 255, .72); }
+.zo-p { margin-top: 20px; max-width: 40ch; font-size: 17px; line-height: 1.6; color: var(--mu); }
+.zo-form { margin-top: 32px; display: flex; gap: 8px; max-width: 520px; padding: 6px; border-radius: 999px; background: #FFFFFF; }
+.zo-form input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 18px; font-size: 15.5px; color: #0E0E0E; }
+.zo-form input:focus { outline: none; }
+.zo-form .zb { height: 50px; background: #0E0E0E; color: #FFFFFF; box-shadow: none; }
+.zo-err { margin-top: 10px; font-size: 14px; font-weight: 600; color: #FFB4A0; }
+.zo-fine { margin-top: 14px; font-size: 13.5px; color: var(--mu2); }
+.zo-ok { margin-top: 30px; display: grid; justify-items: start; gap: 6px; }
+.zo-ok b { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; }
+.zo-code { margin-top: 6px; padding: 10px 18px; border-radius: 14px; border: 2px dashed #FFFFFF; font-family: var(--zm); font-size: 22px; letter-spacing: .14em; }
+
 /* ---------- footer ---------- */
 .t .ftr { background: #0E0E0E; color: #FFFFFF; padding: 110px 0 36px; }
 .t .ftr .logo .mark { color: #FFFFFF; --mark-ink: #0E0E0E; }
