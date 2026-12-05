@@ -12,3 +12,78 @@
 /* white type on colour */
 .t .wrap { max-width: none; padding: 0 var(--zg); }
 .t :focus-visible { outline-color: var(--hot); }
+/* ---------- header v7: slim store bar, then menu left / stacked logo centre / tools right ----------
+   The bar slides away once you scroll (transform only). Over the hero the main row is clear; hovering it turns it white. */
+.t .hdr, .t .hdr.solid { position: fixed; left: 0; right: 0; top: 0; z-index: 60; background: none; box-shadow: none; color: #0E0E0E; transform: translate3d(0, 0, 0); transition: transform .55s var(--ez); }
+.t .hdr.slim { transform: translate3d(0, -36px, 0); }
+.t .hbar { height: 36px; background: #0E0E0E; color: rgba(255, 255, 255, .74); font-size: 12.5px; font-weight: 500; letter-spacing: .01em; }
+.t .hbar-in { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; }
+.t .hbar-l { white-space: nowrap; }
+.t .hbar-c { display: inline-flex; align-items: center; gap: 8px; color: #FFFFFF; white-space: nowrap; }
+.t .hbar-c i { font-style: normal; opacity: .45; }
+.t .hbar-c b { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; font-weight: 600; color: #D7FF3A; }
+.t .hbar-c b .ic { width: 14px; height: 14px; transition: transform .3s var(--ez); }
+.t .hbar-c:hover b .ic { transform: translateX(3px); }
+.t .hbar-r { justify-self: end; display: flex; gap: 22px; white-space: nowrap; }
+.t .hbar-r a { transition: color .2s; }
+.t .hbar-r a:hover { color: #FFFFFF; }
+.t .hdr-in { position: relative; height: 76px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; }
+.t .hdr-in::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, .96); box-shadow: 0 1px 0 rgba(14, 14, 14, .08); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); transition: opacity .35s var(--ez); }
+.t .hdr-in.wrap { padding: 0 var(--zg); }
+.t .hdr-l { display: flex; align-items: center; min-width: 0; height: 100%; }
+.t .nav { display: flex; align-items: stretch; gap: 30px; height: 100%; }
+.t .nav-dd { display: flex; }
+.t .nav > a, .t .nav-dd > a { position: relative; display: inline-flex; align-items: center; gap: 5px; height: 100%; padding: 0; border-radius: 0; background: none; font-family: var(--zf); font-size: 14.5px; font-weight: 500; letter-spacing: -0.005em; white-space: nowrap; color: rgba(14, 14, 14, .68); transition: color .25s; }
+.t .nav > a::after, .t .nav-dd > a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 22px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 100% 50%; transition: transform .45s var(--ez); }
+.t .nav-dd > a::after { right: 17px; }
+.t .nav > a:hover, .t .nav-dd > a:hover, .t .nav-dd:hover > a, .t .nav > a.on, .t .nav-dd > a.on { background: none; color: #0E0E0E; }
+.t .nav > a:hover::after, .t .nav-dd > a:hover::after, .t .nav-dd:hover > a::after, .t .nav > a.on::after, .t .nav-dd > a.on::after { transform: scaleX(1); transform-origin: 0 50%; }
+.t .nav .chev { width: 12px; height: 12px; transition: transform .35s var(--ez); }
+.t .nav-dd:hover .chev, .t .nav-dd:focus-within .chev { transform: rotate(180deg); }
+/* Shop panel */
+.t .mega { position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; color: #0E0E0E; box-shadow: 0 1px 0 rgba(14, 14, 14, .08) inset, 0 40px 60px -30px rgba(0, 0, 0, .35); opacity: 0; visibility: hidden; transform: translate3d(0, -10px, 0); pointer-events: none; transition: opacity .25s var(--ez) .08s, transform .4s var(--ez) .08s, visibility 0s linear .4s; }
+.t .nav-dd:hover .mega, .t .nav-dd:focus-within .mega { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .3s var(--ez) .05s, transform .45s var(--ez) .05s, visibility 0s; }
+.t .mega-in { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; padding-top: 24px; padding-bottom: 30px; }
+.t .mega-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.t .nav .mega a { padding: 0; border-radius: 0; font-size: inherit; background: none; }
+.t .nav .mega a:hover { background: none; }
+.t .mega-can { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.t .mega-shot { position: relative; display: block; aspect-ratio: 4 / 4.4; border-radius: 18px; overflow: hidden; background: radial-gradient(70% 60% at 50% 62%, var(--mg), transparent 72%), var(--mc); }
+.t .mega-shot img { position: absolute; left: 50%; bottom: 8%; height: 80%; width: auto; transform: translate3d(-50%, 0, 0); filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .35)); transition: transform .5s var(--ez); }
+.t .mega-can:hover .mega-shot img { transform: translate3d(-50%, -6px, 0) rotate(-3deg); }
+.t .mega-t { display: flex; flex-direction: column; gap: 2px; padding: 0 2px; }
+.t .mega-t b { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.t .mega-t small { font-size: 12.5px; color: rgba(14, 14, 14, .56); }
+.t .nav .mega .mega-all { display: flex; flex-direction: column; padding: 24px; border-radius: 18px; background: #0E0E0E; color: #FFFFFF; }
+.t .mega-k { font-family: var(--zm); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.t .mega-all b { margin-top: 12px; font-family: var(--zd); font-weight: 400; font-size: 40px; line-height: .92; text-transform: uppercase; }
+.t .mega-all small { margin-top: 10px; font-size: 14px; color: rgba(255, 255, 255, .72); }
+.t .mega-go { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #D7FF3A; }
+.t .mega-go .ic { width: 16px; height: 16px; transition: transform .3s var(--ez); }
+.t .mega-all:hover .mega-go .ic { transform: translateX(4px); }
+/* stacked logo */
+.t .hlogo { justify-self: center; display: inline-flex; align-items: center; gap: 11px; border-radius: 10px; color: #0E0E0E; }
+.t .hlogo .mark { width: 34px; height: 34px; flex: none; color: #0E0E0E; --mark-ink: #D7FF3A; transition: color .35s; }
+.t .hlogo-t { display: flex; flex-direction: column; }
+.t .hlogo .word { font-size: 25px; line-height: .86; letter-spacing: -0.02em; color: currentColor; }
+.t .hlogo-s { margin-top: 5px; font-size: 9.5px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; opacity: .62; white-space: nowrap; }
+/* tools */
+.t .tools { justify-self: end; gap: 2px; }
+.t .tool { color: #0E0E0E; }
+.t .tool:hover { background: rgba(14, 14, 14, .06); }
+.t .menu-btn { margin-left: -10px; }
+.t .cart-btn { margin-left: 10px; height: 44px; padding: 0 6px 0 16px; gap: 9px; background: #0E0E0E; color: #FFFFFF; font-family: var(--zf); font-size: 14px; font-weight: 600; }
+.t .cart-btn > .ic { width: 18px; height: 18px; margin-right: -2px; }
+.t .cart-btn:hover { background: #2A2A2A; }
+.t .cnt { min-width: 32px; height: 32px; background: #D7FF3A; color: #0E0E0E; letter-spacing: 0; }
+/* over the hero: clear row, white type; hovering or tabbing into the header brings the white row back */
+.t .hdr.oncolor:not(:hover):not(:focus-within) .hdr-in::before { opacity: 0; }
+.t .hdr.oncolor:not(:hover):not(:focus-within) .hdr-in { color: #FFFFFF; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .16); }
+.t .hdr.oncolor:not(:hover):not(:focus-within) .hlogo { color: #FFFFFF; }
+.t .hdr.oncolor:not(:hover):not(:focus-within) .hlogo .mark { color: #FFFFFF; --mark-ink: #8F1405; }
+.t .hdr.oncolor:not(:hover):not(:focus-within) .tool { color: #FFFFFF; }
+.t .hdr.oncolor:not(:hover):not(:focus-within) .tool:hover { background: rgba(255, 255, 255, .14); }
+.t .hdr.oncolor:not(:hover):not(:focus-within) .nav > a, .t .hdr.oncolor:not(:hover):not(:focus-within) .nav-dd > a { color: rgba(255, 255, 255, .84); }
+.t .hdr.oncolor:not(:hover):not(:focus-within) .nav > a.on, .t .hdr.oncolor:not(:hover):not(:focus-within) .nav-dd > a.on { color: #FFFFFF; }
+.t .hdr.oncolor:not(:hover):not(:focus-within) .cart-btn { background: #FFFFFF; color: #0E0E0E; }
+.t .hdr.oncolor:not(:hover):not(:focus-within) .cnt { background: #0E0E0E; color: #FFFFFF; }
