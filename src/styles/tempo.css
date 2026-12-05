@@ -315,6 +315,19 @@
 .zt-ci { width: 52px; height: 52px; border-radius: 12px; background: var(--st); display: grid; place-items: center; overflow: hidden; }
 .zt-ci img { height: 46px; width: auto; }
 
+/* ---------- 5. words ---------- */
+.zw { padding: 130px 0 140px; border-top: 1px solid var(--line); }
+.zw-h { margin-top: 30px; font-family: var(--zd); font-weight: 400; font-size: clamp(64px, 9.4vw, 170px); line-height: .9; text-transform: uppercase; max-width: 12ch; }
+.zw-w { color: rgba(14, 14, 14, .1); transition: color .6s var(--ez); }
+.zw-w.on { color: var(--tx); }
+.zw-w.on:nth-child(3), .zw-w.on:nth-child(4), .zw-w.on:nth-child(5) { color: var(--hot); }
+.zw-stats { margin-top: 96px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.zw-stats > div { padding: 30px 28px 0 0; }
+.zw-stats > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.zw-stats b { display: block; font-family: var(--zd); font-weight: 400; font-size: clamp(64px, 6.4vw, 104px); line-height: .95; font-variant-numeric: tabular-nums; }
+.zw-stats b i { font-style: normal; font-size: .42em; color: var(--hot); margin-left: 4px; }
+.zw-stats > div > span { display: block; margin-top: 14px; font-size: 15px; color: var(--mu); max-width: 22ch; }
+
 /* ---------- footer ---------- */
 .t .ftr { background: #0E0E0E; color: #FFFFFF; padding: 110px 0 36px; }
 .t .ftr .logo .mark { color: #FFFFFF; --mark-ink: #0E0E0E; }
