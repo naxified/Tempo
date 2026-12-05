@@ -328,6 +328,58 @@
 .zw-stats b i { font-style: normal; font-size: .42em; color: var(--hot); margin-left: 4px; }
 .zw-stats > div > span { display: block; margin-top: 14px; font-size: 15px; color: var(--mu); max-width: 22ch; }
 
+/* ---------- 6. fridge club ---------- */
+.zclub { padding: 30px 0 130px; }
+.zclub-box { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; padding: 72px; border-radius: 40px; background: var(--g1); }
+.zclub-p { margin-top: 22px; max-width: 44ch; font-size: 17px; line-height: 1.6; color: var(--mu); }
+.zclub-opt { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.zopt { font-family: var(--zm); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mu2); }
+.zseg { display: inline-flex; padding: 4px; border-radius: 999px; background: #FFFFFF; }
+.zseg button { height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--mu); white-space: nowrap; transition: background-color .3s var(--ez), color .3s; }
+.zseg button.on { background: #0E0E0E; color: #FFFFFF; }
+.zclub-rows { margin-top: 18px; display: grid; }
+.zr { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.zr:last-child { border-bottom: 1px solid var(--line); }
+.zr-sw { width: 46px; height: 46px; border-radius: 12px; background: var(--c); display: grid; place-items: center; overflow: hidden; flex: none; }
+.zr-sw img { height: 40px; width: auto; }
+.zr-n { flex: 1; display: grid; }
+.zr-n b { font-size: 15.5px; font-weight: 600; }
+.zr-n small { font-size: 13px; color: var(--mu2); }
+.zstep { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border-radius: 999px; background: #FFFFFF; }
+.zstep button { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; transition: background-color .25s, color .25s; }
+.zstep button:hover { background: #0E0E0E; color: #FFFFFF; }
+.zstep button.off { opacity: .3; pointer-events: none; }
+.zstep output { min-width: 22px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.zr.has .zstep { box-shadow: inset 0 0 0 1.5px #0E0E0E; }
+.zclub-r { display: flex; flex-direction: column; gap: 24px; }
+.zfr { position: relative; padding: 34px 26px 22px; border-radius: 30px; background: linear-gradient(180deg, #232323, #0E0E0E); display: grid; gap: 14px; overflow: hidden; }
+.zfr-lamp { position: absolute; left: 20%; right: 20%; top: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255, 244, 228, .95), transparent); box-shadow: 0 0 40px 18px rgba(255, 236, 210, .1); }
+.zfr-shelf { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding-bottom: 10px; border-bottom: 2px solid rgba(255, 255, 255, .12); }
+.zfr.c24 .zfr-shelf { grid-template-columns: repeat(8, 1fr); }
+.zfr-slot { height: 120px; border-radius: 12px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); display: grid; place-items: end center; }
+.zfr.c24 .zfr-slot { height: 92px; }
+.zfr-slot.full { background: none; box-shadow: none; }
+.zfr-slot img { height: 112px; width: auto; animation: zDrop .6s var(--ez) both; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .4)); }
+.zfr.c24 .zfr-slot img { height: 86px; }
+@keyframes zDrop { from { opacity: 0; transform: translateY(-30px) scale(.9); } to { opacity: 1; transform: none; } }
+.zclub-sum { display: grid; gap: 18px; }
+.zclub-count { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.zclub-count b { font-family: var(--zd); font-weight: 400; font-size: 52px; line-height: 1; margin-right: 8px; }
+.zclub-count div > span { color: var(--mu); font-size: 15px; }
+.zclub-acts { display: flex; gap: 16px; }
+.ztl { font-size: 14px; font-weight: 600; color: var(--hot); }
+.ztl.dim { color: var(--mu2); }
+.ztl:hover { text-decoration: underline; text-underline-offset: 4px; }
+.zclub-bar { height: 4px; border-radius: 4px; background: var(--g2); overflow: hidden; }
+.zclub-bar i { display: block; height: 100%; background: var(--hot); transform-origin: 0 50%; transition: transform .6s var(--ez); }
+.zclub-sum .zclub-opt { margin-top: 0; }
+.zclub-price { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.zclub-price div { padding: 16px 0; display: grid; gap: 2px; }
+.zclub-price div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.zclub-price div > span { font-family: var(--zm); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mu2); }
+.zclub-price b { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; }
+.zclub-price s { font-size: 13.5px; color: var(--mu2); }
+
 /* ---------- footer ---------- */
 .t .ftr { background: #0E0E0E; color: #FFFFFF; padding: 110px 0 36px; }
 .t .ftr .logo .mark { color: #FFFFFF; --mark-ink: #0E0E0E; }
