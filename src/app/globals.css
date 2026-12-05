@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/*
+ * Tempo design tokens.
+ * Components use these tokens only, never raw hex. The look itself lives in src/styles, ported from the design file.
+ */
+@theme {
+  /* surfaces */
+  --color-paper: #ffffff;
+  --color-fog: #f3f3f2;
+  --color-fog-2: #e7e7e6;
+  --color-night: #0e0e0e;
+
+  /* text */
+  --color-ink: #0e0e0e;
+  --color-ink-2: rgba(14, 14, 14, 0.64);
+  --color-ink-3: rgba(14, 14, 14, 0.42);
+  --color-line: rgba(14, 14, 14, 0.1);
+
+  /* brand */
+  --color-hot: #e4321b;
+  --color-volt: #d7ff3a;
+  --color-gold: #ffb21f;
+  --color-ok: #2d7a3e;
+  --color-err: #b3261e;
+
+  /* one colour per flavor */
+  --color-black: #160701;
+  --color-oat: #2448a6;
+  --color-vanilla: #b35701;
+  --color-cacao: #8f1405;
+  --color-half: #3c1c60;
+  --color-double: #070602;
+
+  /* type */
+  --font-sans: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+
+  /* radii */
+  --radius-sm: 20px;
+  --radius-lg: 30px;
+
+  /* motion */
+  --ease-brand: cubic-bezier(0.22, 0.7, 0.15, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
