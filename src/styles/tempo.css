@@ -240,6 +240,34 @@
 @media (prefers-reduced-motion: reduce) { .zf1-ring { animation: none; }
 }
 
+/* ---------- 2b. lineup: six mini splash posters ---------- */
+.zl6 { position: relative; padding: 140px 0 130px; }
+.zl6-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.zc { position: relative; border-radius: 30px; overflow: hidden; isolation: isolate; background: var(--g1); display: flex; flex-direction: column; transition: transform .8s var(--ez), opacity .8s var(--ez), box-shadow .5s var(--ez); transition-delay: 0s, var(--d, 0s), 0s; }
+.zc:hover { box-shadow: 0 40px 70px -40px color-mix(in srgb, var(--bg) 80%, transparent); }
+.zc-link { position: absolute; inset: 0; z-index: 4; border-radius: inherit; }
+.zc-shot { position: relative; aspect-ratio: 4 / 4.4; overflow: hidden; container-type: inline-size; background: radial-gradient(62% 52% at 50% 46%, color-mix(in srgb, var(--gl, #FFFFFF) 46%, transparent), transparent 78%), linear-gradient(180deg, var(--bg) 0%, var(--bg) 70%, color-mix(in srgb, var(--bg) 84%, #000) 100%); }
+.zc-shot::after { content: ""; position: absolute; left: 50%; bottom: 8.5%; z-index: 1; width: 34%; height: 5%; border-radius: 50%; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0, 0, 0, .34), rgba(0, 0, 0, .12) 60%, transparent); pointer-events: none; transition: transform 1s var(--ez), opacity 1s var(--ez); }
+.zc-w { position: absolute; left: 0; right: 0; top: 11%; z-index: 1; text-align: center; font-family: var(--zd); font-size: 30cqw; line-height: .88; text-transform: uppercase; white-space: nowrap; color: #FFFFFF; mix-blend-mode: overlay; opacity: .55; transition: transform 1.2s var(--ez); }
+.zc-can { position: absolute; left: 50%; bottom: 10%; z-index: 2; height: 66%; width: auto; transform: translateX(-50%); filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .22)); transition: transform 1s var(--ez); }
+.zc:hover .zc-shot::after { transform: translateX(-50%) scale(.86); opacity: .7; }
+.zc:hover .zc-w { transform: translateY(-6px); }
+.zc:hover .zc-can { transform: translateX(-50%) translateY(-12px) rotate(-4deg); }
+.zc-tag { position: absolute; left: 16px; top: 16px; z-index: 3; height: 30px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; font-family: var(--zm); font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; background: #FFFFFF; color: #0E0E0E; }
+.zc-body { flex: 1; display: flex; flex-direction: column; padding: 22px 24px 24px; }
+.zc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.zc-h { font-family: var(--zd); font-weight: 400; font-size: 34px; line-height: 1; text-transform: uppercase; }
+.zc-rate { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.zc-rate small { font-weight: 400; color: var(--mu2); }
+.zc-line { margin-top: 8px; font-size: 14.5px; color: var(--mu); }
+.zc-buy { margin-top: auto; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.zc-price { display: grid; }
+.zc-price b { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+.zc-price small { font-size: 12.5px; color: var(--mu2); }
+.zc-add { position: relative; z-index: 5; height: 46px; padding: 0 20px 0 16px; border-radius: 999px; background: #0E0E0E; color: #FFFFFF; display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; flex: none; transition: transform .3s var(--ez), background-color .3s; }
+.zc-add:hover { transform: scale(1.04); background: var(--bg); }
+.zc-add.done { background: #1F7A3A; }
+
 /* ---------- footer ---------- */
 .t .ftr { background: #0E0E0E; color: #FFFFFF; padding: 110px 0 36px; }
 .t .ftr .logo .mark { color: #FFFFFF; --mark-ink: #0E0E0E; }
