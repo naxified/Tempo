@@ -157,6 +157,7 @@
   display: grid;
   place-items: center;
   padding: 0 6px;
+  z-index: 1;
 }
 .co-line b {
   font-weight: 600;
