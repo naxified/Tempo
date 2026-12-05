@@ -741,3 +741,26 @@
 .xs-b h3 { margin-top: 8px; font-family: var(--zd); font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase; }
 .xs-b p { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--mu); }
 
+/* reviews */
+.xr { padding: 110px 0 130px; border-top: 1px solid var(--line); }
+.xr-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; }
+.xr-sum { position: sticky; top: 110px; display: grid; justify-items: start; gap: 14px; }
+.xr-score { margin-top: 10px; font-family: var(--zd); font-weight: 400; font-size: 150px; line-height: .86; }
+.xr-score small { font-size: 40px; color: var(--mu2); margin-left: 4px; }
+.xr-sum > p { font-size: 15px; color: var(--mu); }
+.xr-bars { width: 100%; max-width: 380px; display: grid; gap: 8px; margin: 8px 0 12px; }
+.xr-bars > div { display: grid; grid-template-columns: 54px 1fr 40px; align-items: center; gap: 12px; font-size: 13px; color: var(--mu); }
+.xr-bars i { height: 6px; border-radius: 999px; background: var(--g2); overflow: hidden; }
+.xr-bars i b { display: block; height: 100%; background: #0E0E0E; border-radius: inherit; transform-origin: 0 50%; }
+.xr-bars > div > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.xr .zb-ghost { height: 48px; }
+.xr-list { display: grid; gap: 14px; }
+.xr-c { padding: 28px 30px; border-radius: 26px; background: var(--g1); transition: opacity .8s var(--ez), transform .8s var(--ez); }
+.xr-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--mu2); }
+.xr-c h3 { margin-top: 14px; font-size: 21px; font-weight: 600; letter-spacing: -0.03em; }
+.xr-c > p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--mu); }
+.xr-by { margin-top: 18px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 14px; }
+.xr-av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; background: var(--c); color: #FFFFFF; }
+.xr-ver { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: #1F7A3A; }
+.xr-meta { font-size: 13px; color: var(--mu2); }
+
