@@ -35,9 +35,11 @@ export function measureHero(stage: HTMLElement): HeroLayout {
   const W = stage.offsetWidth;
   const H = stage.offsetHeight;
   const phone = W < 760;
-  const ch = phone ? Math.min(H * 0.34, W * 0.62) : Math.min(H * 0.56, W * 0.35);
+  // On tablets the copy takes most of the width, so the cans stand smaller and further right.
+  const tablet = !phone && W < 1100;
+  const ch = phone ? Math.min(H * 0.34, W * 0.62) : tablet ? Math.min(H * 0.42, W * 0.27) : Math.min(H * 0.56, W * 0.35);
   const cw = (ch * 433) / 1000;
-  const cx = phone ? W / 2 : W * 0.645;
+  const cx = phone ? W / 2 : tablet ? W * 0.76 : W * 0.645;
   const fy = phone ? H * 0.5 : H * 0.85;
 
   const S = FLAVOR_BY_ID[DUO[1]];
