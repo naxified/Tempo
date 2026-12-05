@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import { Chevron, Icon } from "@/components/shared/Icon";
 import { Mark } from "@/components/shared/Logo";
 import { CLUB, FREE_SHIP } from "@/data/flavors";
@@ -20,6 +21,12 @@ export function Header() {
   const scrolled = useScrolled();
   const solid = scrolled || path !== "/";
   const onShop = path.startsWith("/cold-brew");
+
+  // The mega menu stays open while it holds focus, so let go of the clicked link once the page changes.
+  useEffect(() => {
+    const el = document.activeElement;
+    if (el instanceof HTMLElement && el.closest(".nav-dd")) el.blur();
+  }, [path]);
 
   return (
     <header className={["hdr hdr3", solid ? "solid" : "", scrolled ? "slim" : ""].join(" ").trim()}>
