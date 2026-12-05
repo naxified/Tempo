@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useStore } from "@/components/modules/Layout/StoreProvider";
 import { Icon } from "@/components/shared/Icon";
 import { FLAVOR_BY_ID, FLAVOR_IDS, FREQS } from "@/data/flavors";
 import { BOX_SIZES, boxTotal, fillRest, mainFlavor, setPick, STARTER, trimTo, type BoxSize, type Picks } from "@/lib/clubBox";
 import { money2 } from "@/lib/money";
+import { load, save } from "@/lib/storage";
 import { clubPrice, packById } from "@/lib/pricing";
 import type { FlavorId } from "@/types/flavor.types";
 import { ClubRows } from "./ClubRows";
@@ -18,6 +19,21 @@ export function FridgeClub() {
   const [size, setSize] = useState<BoxSize>(12);
   const [freq, setFreq] = useState<(typeof FREQS)[number]>(4);
   const [picks, setPicks] = useState<Picks>(STARTER);
+
+  // The box survives a reload, so a half-built box is still there when you come back.
+  useEffect(() => {
+    const saved = load<{ size: BoxSize; freq: (typeof FREQS)[number]; picks: Picks }>("club");
+    if (!saved || !BOX_SIZES.includes(saved.size) || !FREQS.includes(saved.freq)) return;
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setSize(saved.size);
+    setFreq(saved.freq);
+    setPicks(trimTo(Object.fromEntries(Object.entries(saved.picks ?? {}).filter(([id, n]) => id in FLAVOR_BY_ID && typeof n === "number" && n > 0)), saved.size));
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
+
+  useEffect(() => {
+    save("club", { size, freq, picks });
+  }, [size, freq, picks]);
 
   const total = boxTotal(picks);
   const left = size - total;
