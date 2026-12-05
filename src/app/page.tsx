@@ -3,6 +3,7 @@ import { Hero } from "@/components/modules/Home/Hero/Hero";
 import { HomeRoot } from "@/components/modules/Home/HomeRoot";
 import { Lineup } from "@/components/modules/Home/Lineup/Lineup";
 import { Method } from "@/components/modules/Home/Method/Method";
+import { TempoStack } from "@/components/modules/Home/Tempos/TempoStack";
 
 export default function HomePage() {
   return (
@@ -11,6 +12,7 @@ export default function HomePage() {
       <Flagship />
       <Lineup />
       <Method />
+      <TempoStack />
     </HomeRoot>
   );
 }
