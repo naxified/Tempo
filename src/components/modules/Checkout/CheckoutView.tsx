@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useStore } from "@/components/modules/Layout/StoreProvider";
 import { Icon } from "@/components/shared/Icon";
 import { FREE_SHIP } from "@/data/flavors";
 import { checkoutTotals } from "@/lib/checkoutTotals";
 import { money, money2 } from "@/lib/money";
 import { flavorHref } from "@/lib/nav";
+import { load } from "@/lib/storage";
 import { AddressFields } from "./AddressFields";
 import { CheckoutSummary } from "./CheckoutSummary";
 import { CodeField } from "./CodeField";
@@ -19,6 +20,16 @@ export function CheckoutView() {
   const [code, setCode] = useState<string | null>(null);
   const co = useCheckout(cart, code, clear);
   const totals = checkoutTotals(cart, code);
+
+  // A shopper who joined the list gets their code and email filled in.
+  const { set } = co;
+  useEffect(() => {
+    const saved = load<{ email: string; code: string }>("list");
+    if (!saved?.code) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCode(saved.code);
+    if (saved.email) set("email", saved.email);
+  }, [set]);
 
   if (co.placed) return <OrderPlaced order={co.placed} />;
 
