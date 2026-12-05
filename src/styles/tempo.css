@@ -691,3 +691,13 @@
 .xp-acc details[open] summary .ic { transform: rotate(45deg); }
 .xp-acc details p { padding: 0 2px 18px; font-size: 14.5px; line-height: 1.6; color: var(--mu); }
 
+/* tasting notes */
+.xn { padding: 130px 0 60px; }
+.xn-in { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+.xn-big { margin-top: 22px; display: grid; }
+.xn-big li { font-family: var(--zd); font-size: clamp(72px, 8.4vw, 150px); line-height: .92; text-transform: uppercase; }
+.xn-big li:nth-child(2) { color: var(--hot); }
+.xn-big li:nth-child(3) { color: rgba(14, 14, 14, .22); }
+.xn-p { margin-top: 28px; max-width: 46ch; font-size: 17px; line-height: 1.6; color: var(--mu); }
+.xn-can { border-radius: 36px; aspect-ratio: 4 / 4.6; }
+
