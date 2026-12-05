@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useCallback, useState, useTransition } from "react";
 import { placeOrderAction } from "@/app/checkout/_action";
 import { toSyncLines } from "@/lib/cartLines";
 import type { CartLine } from "@/types/cart.types";
@@ -18,11 +18,12 @@ export function useCheckout(cart: CartLine[], code: string | null, onPlaced: () 
   const [placed, setPlaced] = useState<Order | null>(null);
   const [pending, start] = useTransition();
 
-  const set = <K extends keyof CheckoutForm>(k: K, v: string) => {
+  // Stable, so pages can fill a field from an effect.
+  const set = useCallback(<K extends keyof CheckoutForm>(k: K, v: string) => {
     setForm((f) => ({ ...f, [k]: v }));
-    if (invalid === k) setInvalid(null);
+    setInvalid((i) => (i === k ? null : i));
     setError("");
-  };
+  }, []);
 
   const submit = () => {
     const parsed = checkoutSchema.safeParse({ ...form, discountCode: code ?? undefined });
