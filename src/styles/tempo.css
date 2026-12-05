@@ -444,3 +444,26 @@
 .z.static .zm-top { position: relative; padding: 0 0 56px; }
 .z.static .zm-film { position: relative; height: 720px; margin: 0 var(--zg); }
 .z.static .zt-card { position: relative; top: auto; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1320px) {
+  .zs-tags { display: none; }
+}
+@media (max-width: 960px) {
+  .t .nav { display: none; }
+  .t .menu-btn { display: grid; }
+}
+@media (max-width: 1100px) {
+  .t .nav { gap: 22px; }
+  .t .nav > a:nth-child(4) { display: none; }
+  .t .hbar-l, .t .hbar-r { display: none; }
+  .t .hbar-in { grid-template-columns: 1fr; justify-items: center; }
+  .t .mega-in { grid-template-columns: minmax(0, 1fr); }
+  .t .nav .mega .mega-all { display: none; }
+  .zs-proof li:nth-child(3) { display: none; }
+  .t { --zg: 32px; }
+  .zl6-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .zt-in { grid-template-columns: 1fr 1fr; }
+  .zclub-box { grid-template-columns: 1fr; padding: 48px; }
+  .zm-steps { width: 60%; }
+}
