@@ -33,3 +33,24 @@
   .t .zo-sp { top: auto; bottom: 0; right: 0; left: 0; width: 100%; height: 460px; object-fit: cover; }
   .t .zo-can { left: 50%; bottom: 52px; height: 300px; }
 }
+
+/* Tempo stack: every card is the same height and fits under the header, so each one settles fully before the next slides over it. */
+@media (min-width: 761px) {
+  .t .zt-in {
+    height: clamp(520px, calc(100svh - 132px - var(--i) * 26px), 660px);
+    min-height: 0;
+  }
+  .t .zt-copy { padding: clamp(28px, 5svh, 56px) 48px clamp(24px, 4svh, 48px) 44px; min-height: 0; }
+  .t .zt-copy h3 { margin-top: clamp(8px, 1.6svh, 18px); font-size: clamp(64px, min(8vw, 13svh), 132px); }
+  .t .zt-spec { margin-top: clamp(16px, 3svh, 34px); }
+  .t .zt-for { margin-top: clamp(10px, 2svh, 22px); }
+  .t .zt-cans { padding-top: clamp(14px, 2.4svh, 28px); }
+}
+@media (min-width: 761px) and (max-width: 1023px) {
+  .t .zt-in { height: auto; min-height: clamp(520px, calc(100svh - 132px - var(--i) * 26px), 660px); }
+}
+@media (min-width: 1024px) {
+  .t .zt-cans:has(> :nth-child(3)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t .zt-cans:has(> :nth-child(3)) .zt-c { padding-right: 12px; }
+  .t .zt-cans:has(> :nth-child(3)) .zt-c > svg { display: none; }
+}
