@@ -12,6 +12,7 @@ export function Offer() {
   const [email, setEmail] = useState("");
   const [err, setErr] = useState("");
   const [code, setCode] = useState<string | null>(null);
+  const [again, setAgain] = useState(false);
   const [pending, start] = useTransition();
 
   // Someone who already joined sees their code again instead of the form.
@@ -27,6 +28,7 @@ export function Offer() {
       const res = await joinNewsletterAction(email);
       if (res.success) {
         setCode(res.data.code);
+        setAgain(!!res.data.alreadyJoined);
         save("list", { email: res.data.email, code: res.data.code });
       } else setErr(res.message);
     });
@@ -49,7 +51,7 @@ export function Offer() {
             <p className="zo-p">Join the list for new flavors, limited drops and members-only cans. One email a week, never more.</p>
             {code ? (
               <div className="zo-ok" role="status">
-                <b>You&apos;re in.</b>
+                <b>{again ? "Welcome back." : "You\u2019re in."}</b>
                 <span>Use this code at checkout:</span>
                 <span className="zo-code">{code}</span>
               </div>
