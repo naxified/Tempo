@@ -125,7 +125,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<Store>(
-    () => ({ cart, ready, count: cartCount(cart), subtotal: cartSubtotal(cart), bump, added, panel, open: setPanel, add, flash, change, remove, clear, toast, say }),
+    () => ({
+      cart,
+      ready,
+      count: cartCount(cart),
+      subtotal: cartSubtotal(cart),
+      bump,
+      added,
+      panel,
+      open: setPanel,
+      add,
+      flash,
+      change,
+      remove,
+      clear,
+      toast,
+      say,
+    }),
     [cart, ready, bump, added, panel, add, flash, change, remove, clear, toast, say],
   );
 

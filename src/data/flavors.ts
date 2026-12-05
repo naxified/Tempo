@@ -19,8 +19,7 @@ export const FLAVORS: Flavor[] = [
     mg: 150,
     cal: 5,
     notes: ["Dark chocolate", "Toasted almond", "Clean finish"],
-    short:
-      "Our flagship. Brazilian and Colombian arabica steeped in cold water for 18 hours, then filtered twice. Smooth, low in acid and naturally sweet.",
+    short: "Our flagship. Brazilian and Colombian arabica steeped in cold water for 18 hours, then filtered twice. Smooth, low in acid and naturally sweet.",
     extra: "Nothing else.",
     inside: "Cold brew coffee (filtered water, 100% arabica coffee).",
     rating: 4.9,
@@ -88,8 +87,7 @@ export const FLAVORS: Flavor[] = [
     notes: ["Dark cocoa", "Brownie", "Sea salt"],
     short: "Cold brew and oat milk with real Ecuadorian cacao and a pinch of sea salt. Rich like a mocha, light enough for 3 p.m.",
     extra: "Oat milk. Cacao.",
-    inside:
-      "Cold brew coffee (filtered water, 100% arabica coffee), oat milk (water, oats, sunflower oil, sea salt), cane sugar, cacao powder, sea salt.",
+    inside: "Cold brew coffee (filtered water, 100% arabica coffee), oat milk (water, oats, sunflower oil, sea salt), cane sugar, cacao powder, sea salt.",
     rating: 4.7,
     reviews: 2210,
     nut: { cal: 100, fat: "3 g", sodium: "110 mg", carb: "16 g", sugar: "9 g", added: "7 g", protein: "2 g" },

@@ -16,10 +16,7 @@ export function useReveal() {
         }),
       { threshold: 0.15 },
     );
-    const t = window.setTimeout(
-      () => document.querySelectorAll(".rv:not(.in)").forEach((el) => io.observe(el)),
-      60,
-    );
+    const t = window.setTimeout(() => document.querySelectorAll(".rv:not(.in)").forEach((el) => io.observe(el)), 60);
     return () => {
       window.clearTimeout(t);
       io.disconnect();

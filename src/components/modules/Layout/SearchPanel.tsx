@@ -54,11 +54,7 @@ export function SearchPanel() {
               </Link>
             ))}
           </div>
-          {term && found.length === 0 && (
-            <p className="s-none">
-              No flavors match “{q}”. Try “oat”, “half caf” or “300 mg”.
-            </p>
-          )}
+          {term && found.length === 0 && <p className="s-none">No flavors match “{q}”. Try “oat”, “half caf” or “300 mg”.</p>}
         </div>
       </div>
     </>

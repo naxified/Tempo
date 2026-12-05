@@ -3,7 +3,23 @@ import { money2 } from "@/lib/money";
 import type { Flavor } from "@/types/flavor.types";
 
 /** A slim add bar that slides up once the buy box has scrolled away. */
-export function StickyBar({ flavor: f, show, option, label, total, done, onAdd }: { flavor: Flavor; show: boolean; option: string; label: string; total: number; done: boolean; onAdd: () => void }) {
+export function StickyBar({
+  flavor: f,
+  show,
+  option,
+  label,
+  total,
+  done,
+  onAdd,
+}: {
+  flavor: Flavor;
+  show: boolean;
+  option: string;
+  label: string;
+  total: number;
+  done: boolean;
+  onAdd: () => void;
+}) {
   return (
     <div className={`xp-sticky ${show ? "show" : ""}`} aria-hidden={!show}>
       <div className="wrap xp-sticky-in">

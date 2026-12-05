@@ -14,7 +14,11 @@ export function Fridge({ picks, size }: { picks: Picks; size: BoxSize }) {
           {Array.from({ length: cols }, (_, k) => {
             const i = r * cols + k;
             const id = slots[i];
-            return <span key={i} className={`zfr-slot ${id ? "full" : ""}`}>{id && <img key={i + id} src={FLAVOR_BY_ID[id].img.cut} alt="" />}</span>;
+            return (
+              <span key={i} className={`zfr-slot ${id ? "full" : ""}`}>
+                {id && <img key={i + id} src={FLAVOR_BY_ID[id].img.cut} alt="" />}
+              </span>
+            );
           })}
         </div>
       ))}
