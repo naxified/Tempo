@@ -436,3 +436,11 @@
 /* overlays */
 .t .drawer, .t .search { font-family: var(--zf); }
 .t .mnav nav a { font-family: var(--zd); font-stretch: normal; font-weight: 400; text-transform: uppercase; letter-spacing: 0; font-size: 40px; }
+/* ---------- static mode: tall canvas boards and reduced motion ---------- */
+.z.static .zs { height: auto; }
+.z.static .zs-stage { position: relative; height: 940px; }
+.z.static .zm { height: auto; padding-bottom: 40px; }
+.z.static .zm-stage { position: relative; height: auto; padding: 130px 0 0; overflow: visible; }
+.z.static .zm-top { position: relative; padding: 0 0 56px; }
+.z.static .zm-film { position: relative; height: 720px; margin: 0 var(--zg); }
+.z.static .zt-card { position: relative; top: auto; }
