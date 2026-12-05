@@ -104,8 +104,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const clear = useCallback(() => setCart(() => []), [setCart]);
 
   // Escape closes whichever panel is open, and the page behind it stops scrolling.
+  // Focus goes back to the button that opened the panel once it closes.
   useEffect(() => {
     if (!panel) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanel(null);
     const prev = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
@@ -113,6 +115,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return () => {
       document.documentElement.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
   }, [panel]);
 
