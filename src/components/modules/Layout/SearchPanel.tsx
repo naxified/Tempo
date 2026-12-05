@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type CSSProperties } from "react";
 import { Icon } from "@/components/shared/Icon";
 import { FLAVORS } from "@/data/flavors";
@@ -17,6 +18,7 @@ function haystack(f: Flavor): string {
 export function SearchPanel() {
   const { panel, open } = useStore();
   const [q, setQ] = useState("");
+  const router = useRouter();
   if (panel !== "search") return null;
 
   const term = q.trim().toLowerCase();
@@ -33,7 +35,20 @@ export function SearchPanel() {
             <label className="sr" htmlFor="tempo-q">
               Search cold brew
             </label>
-            <input id="tempo-q" autoFocus placeholder="Search flavors, tempo or caffeine" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" />
+            <input
+              id="tempo-q"
+              autoFocus
+              placeholder="Search flavors, tempo or caffeine"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              onKeyDown={(e) => {
+                // Enter opens the best match.
+                if (e.key !== "Enter" || !found[0]) return;
+                close();
+                router.push(flavorHref(found[0].id));
+              }}
+              autoComplete="off"
+            />
             <button className="round" aria-label="Close search" onClick={close}>
               <Icon name="close" />
             </button>

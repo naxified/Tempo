@@ -27,7 +27,9 @@ export function FridgeClub() {
     /* eslint-disable react-hooks/set-state-in-effect */
     setSize(saved.size);
     setFreq(saved.freq);
-    setPicks(trimTo(Object.fromEntries(Object.entries(saved.picks ?? {}).filter(([id, n]) => id in FLAVOR_BY_ID && typeof n === "number" && n > 0)), saved.size));
+    setPicks(
+      trimTo(Object.fromEntries(Object.entries(saved.picks ?? {}).filter(([id, n]) => id in FLAVOR_BY_ID && typeof n === "number" && n > 0)), saved.size),
+    );
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 

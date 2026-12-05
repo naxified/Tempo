@@ -28,8 +28,7 @@ export function Offer() {
       if (res.success) {
         setCode(res.data.code);
         save("list", { email: res.data.email, code: res.data.code });
-      }
-      else setErr(res.message);
+      } else setErr(res.message);
     });
   };
 
