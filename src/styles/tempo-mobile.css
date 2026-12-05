@@ -1,0 +1,8 @@
+/* Fixes found while checking the built site on phones and small laptops. Loaded after tempo.css. */
+
+/* Once the header goes slim over a coloured stage, give it a dark glass bar so the logo stays readable over the can. */
+.t .hdr.oncolor.slim:not(:hover):not(:focus-within) .hdr-in::before {
+  opacity: 1;
+  background: rgba(14, 14, 14, 0.32);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+}
