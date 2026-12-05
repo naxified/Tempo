@@ -2,3 +2,6 @@
 node_modules
 pnpm-lock.yaml
 public
+# Written in the same one-rule-per-line style as the Tempo design file so diffs against the design stay readable.
+src/styles/tempo-base.css
+src/styles/tempo.css
