@@ -172,7 +172,13 @@ export function useCanSpin(
       }
 
       const top = refs.top.current;
-      if (top) document.querySelector(".t .hdr")?.classList.toggle("oncolor", top.getBoundingClientRect().bottom > 74);
+      if (top) {
+        // On phones the white buy box sits under the stage, inside the coloured section,
+        // so once it slides under the header the header needs its dark ink back.
+        const buy = top.querySelector<HTMLElement>(".xp-buy")?.getBoundingClientRect();
+        const buyUnderHeader = !!buy && buy.width > window.innerWidth * 0.8 && buy.top < 74;
+        document.querySelector(".t .hdr")?.classList.toggle("oncolor", top.getBoundingClientRect().bottom > 74 && !buyUnderHeader);
+      }
       raf = requestAnimationFrame(frame);
     };
 
