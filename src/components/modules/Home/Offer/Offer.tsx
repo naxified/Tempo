@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useTransition, type FormEvent } from "react";
+import { useEffect, useState, useTransition, type FormEvent } from "react";
 import { joinNewsletterAction } from "@/app/_action";
 import { Icon } from "@/components/shared/Icon";
 import { FLAVOR_BY_ID } from "@/data/flavors";
+import { load, save } from "@/lib/storage";
 
 /** 25% off the first box for joining the list. Shows the code in place of the form once joined. */
 export function Offer() {
@@ -13,11 +14,21 @@ export function Offer() {
   const [code, setCode] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
+  // Someone who already joined sees their code again instead of the form.
+  useEffect(() => {
+    const saved = load<{ email: string; code: string }>("list");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (saved?.code) setCode(saved.code);
+  }, []);
+
   const join = (e: FormEvent) => {
     e.preventDefault();
     start(async () => {
       const res = await joinNewsletterAction(email);
-      if (res.success) setCode(res.data.code);
+      if (res.success) {
+        setCode(res.data.code);
+        save("list", { email: res.data.email, code: res.data.code });
+      }
       else setErr(res.message);
     });
   };
