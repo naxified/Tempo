@@ -32,10 +32,6 @@ export function Flagship() {
         <div className="wrap">
           <article className="zf1-card" ref={card}>
             <div className="zf1-copy">
-              <p className="zk rv">
-                <span className="zk-dot" />
-                The flagship · No. 01
-              </p>
               <h2 id="zf1-h" className="zf1-h rv" style={d(".06s")}>
                 Black cold brew. <em>Nothing else.</em>
               </h2>
