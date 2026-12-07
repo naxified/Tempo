@@ -38,10 +38,13 @@ export const BEANS_FRONT: Bean[] = [
   { src: bean(9), x: 1.45, y: -1.05, s: 0.72, r: 10, sp: -110, front: true },
 ];
 
+/** A 640px copy from the image optimizer: plenty for a zoomed 40px avatar, a fraction of the full photo's weight. */
+const small = (src: string) => `/_next/image?url=${encodeURIComponent(src)}&w=640&q=75`;
+
 /** Faces in the trust row, each cropped into its circle by zoom and focus point. */
 export const DRINKERS = [
-  { src: "/images/people/drinker-1.jpg", z: 2.9, fx: 0.5, fy: 0.42, ar: 0.5625 },
-  { src: "/images/people/drinker-2.jpg", z: 5.2, fx: 0.577, fy: 0.482, ar: 1.5 },
-  { src: "/images/people/drinker-3.jpg", z: 5.6, fx: 0.66, fy: 0.37, ar: 0.6665 },
-  { src: "/images/people/drinker-4.jpg", z: 3.6, fx: 0.47, fy: 0.27, ar: 1.5 },
+  { src: small("/images/people/drinker-1.jpg"), z: 2.9, fx: 0.5, fy: 0.42, ar: 0.5625 },
+  { src: small("/images/people/drinker-2.jpg"), z: 5.2, fx: 0.577, fy: 0.482, ar: 1.5 },
+  { src: small("/images/people/drinker-3.jpg"), z: 5.6, fx: 0.66, fy: 0.37, ar: 0.6665 },
+  { src: small("/images/people/drinker-4.jpg"), z: 3.6, fx: 0.47, fy: 0.27, ar: 1.5 },
 ];
