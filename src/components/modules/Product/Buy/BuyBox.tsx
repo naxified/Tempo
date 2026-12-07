@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { CSSProperties, RefObject } from "react";
+import type { RefObject } from "react";
 import { RatingStars } from "@/components/shared/Stars";
 import { FREE_SHIP } from "@/data/flavors";
 import type { Flavor, FlavorId } from "@/types/flavor.types";
@@ -39,10 +39,6 @@ export function BuyBox({ flavor: f, choice, onChoice, onFlavor, onAdd, added, bo
         <span aria-hidden="true">/</span>
         <span aria-current="page">{f.name}</span>
       </nav>
-      <p className="zk">
-        <span className="zk-dot" style={{ background: f.sbg } as CSSProperties} />
-        {f.line}
-      </p>
       <h1 id="xp-h" className="xp-h" key={`h${f.id}`}>
         {f.name}
       </h1>
