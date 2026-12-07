@@ -10,6 +10,7 @@ import { heroLink } from "@/lib/heroLink";
 import { isStatic } from "@/lib/motion";
 import { BuyDuo } from "./BuyDuo";
 import { measureHero, paintHero, type HeroLayout } from "./heroScene";
+import { scrollToY } from "@/lib/smoothScroll";
 
 const PROOF = [
   { icon: "truck", text: `Free shipping over $${FREE_SHIP}` },
@@ -60,7 +61,7 @@ export function Hero() {
     const el = document.getElementById("lineup");
     if (!el || isStatic()) return;
     e.preventDefault();
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 40, behavior: "smooth" });
+    scrollToY(el.getBoundingClientRect().top + window.scrollY - 40);
   };
 
   return (

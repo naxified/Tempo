@@ -14,6 +14,7 @@ import { Serves } from "./Sections/Serves";
 import { StickyBar } from "./Sections/StickyBar";
 import { TastingNotes } from "./Sections/TastingNotes";
 import { CanStage } from "./Stage/CanStage";
+import { scrollToY } from "@/lib/smoothScroll";
 
 /**
  * One flavor page. Picking another flavor stays on the page so the can can turn over to it;
@@ -69,7 +70,7 @@ export function ProductView({ initial }: { initial: FlavorId }) {
         flavor={f}
         onOpen={(next) => {
           pick(next);
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          scrollToY(0);
         }}
       />
       <StickyBar flavor={f} show={sticky} option={choiceLabel(choice)} label={label} total={total} done={done} onAdd={addMain} />
