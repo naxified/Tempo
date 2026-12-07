@@ -14,10 +14,6 @@ export function NutritionLabel({ flavor: f }: { flavor: Flavor }) {
     <section className="xu" aria-labelledby="xu-h">
       <div className="wrap xu-grid">
         <div className="xu-copy rv">
-          <p className="zk">
-            <span className="zk-dot" />
-            Nutrition
-          </p>
           <h2 id="xu-h" className="zh2">
             Water. Coffee. <em>{f.extra}</em>
           </h2>
