@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { MEDIA } from "@/data/media";
 import { useScrollFrame } from "@/hooks/useScrollFrame";
 import { clamp01, easeOut3, isStatic } from "@/lib/motion";
@@ -21,6 +21,16 @@ function clock(hours: number): string {
 /** The film grows from a card to full bleed while a clock counts up to 18 hours and the steps rise in. */
 export function Method() {
   const section = useRef<HTMLElement>(null);
+  const film = useRef<HTMLVideoElement>(null);
+
+  // The film only downloads and plays once the section is close to the screen.
+  useEffect(() => {
+    const v = film.current;
+    if (!v) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { rootMargin: "300px 0px" });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
 
   useScrollFrame(() => {
     const sec = section.current;
@@ -65,7 +75,7 @@ export function Method() {
           </h2>
         </div>
         <div className="zm-film">
-          <video src={MEDIA.macro} poster={MEDIA.macroPoster} aria-hidden="true" autoPlay muted loop playsInline />
+          <video ref={film} src={MEDIA.macro} poster={MEDIA.macroPoster} aria-hidden="true" muted loop playsInline preload="none" />
           <span className="zm-shade" />
           <div className="zm-clock">
             <span className="zk">Steep time</span>
