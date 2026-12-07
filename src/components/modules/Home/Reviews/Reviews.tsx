@@ -9,10 +9,6 @@ export function Reviews() {
     <section className="zrv" aria-labelledby="zrv-h">
       <div className="wrap zhead">
         <div>
-          <p className="zk">
-            <span className="zk-dot" />
-            Reviews
-          </p>
           <h2 id="zrv-h" className="zh2">
             On repeat in <em>12,400 fridges.</em>
           </h2>
