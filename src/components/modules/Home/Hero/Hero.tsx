@@ -50,6 +50,8 @@ export function Hero() {
     if (!z.layout || z.layout.W !== st.offsetWidth || z.layout.H !== st.offsetHeight) {
       z.layout = measureHero(st);
     }
+    // The cans and tags stay hidden until they have been sized, so a slow load never shows them at full size.
+    if (!st.classList.contains("ready")) st.classList.add("ready");
     if (visible) heroLink.pose = paintHero(z.s, z.layout, still ? 0 : z.idle);
     heroLink.stage = st;
     heroLink.can = z.layout.c1;

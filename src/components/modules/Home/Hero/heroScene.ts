@@ -37,13 +37,9 @@ export function measureHero(stage: HTMLElement): HeroLayout {
   const phone = W < 760;
   // On tablets the copy takes most of the width, so the cans stand smaller and further right.
   const tablet = !phone && W < 1100;
-  // The cans line up with the page box (--box plus the side gutter), not the full window.
-  const css = getComputedStyle(stage);
-  const box = Math.min(W, (parseFloat(css.getPropertyValue("--box")) || W) + 2 * (parseFloat(css.getPropertyValue("--zg")) || 0));
-  const ox = (W - box) / 2;
-  const ch = phone ? Math.min(H * 0.34, W * 0.62) : tablet ? Math.min(H * 0.42, box * 0.27) : Math.min(H * 0.54, box * 0.33);
+  const ch = phone ? Math.min(H * 0.34, W * 0.62) : tablet ? Math.min(H * 0.42, W * 0.27) : Math.min(H * 0.56, W * 0.35);
   const cw = (ch * 433) / 1000;
-  const cx = phone ? W / 2 : ox + (tablet ? box * 0.76 : box * 0.645);
+  const cx = phone ? W / 2 : tablet ? W * 0.76 : W * 0.645;
   // On tablets the floor stays clear of the bottom bar with the duo card.
   const fy = phone ? H * 0.5 : tablet ? Math.min(H * 0.85, H - 150) : H * 0.85;
 

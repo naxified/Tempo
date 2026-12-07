@@ -63,7 +63,7 @@
   .t .ftr-reel.on .ftr-shots > * { animation: none; }
 }
 
-/* Hero: "fast days." fills from white into the logo's volt green, and the light drifts slowly across it. */
+/* Hero: "fast days." fills from white into the logo's volt green. */
 .t .zs-grad {
   font-style: normal;
   background: linear-gradient(100deg, #FFFFFF 0%, #FFFFFF 22%, #EFFFB0 46%, var(--volt) 70%, #C6F01C 100%);
@@ -74,15 +74,11 @@
   color: transparent;
   -webkit-text-fill-color: transparent;
   text-shadow: none;
-  filter: drop-shadow(0 6px 28px rgba(0, 0, 0, .22));
-  animation: zsGrad 7s ease-in-out infinite alternate;
+  background-position: 60% 50%;
 }
-@keyframes zsGrad { to { background-position: 100% 50%; } }
-@media (prefers-reduced-motion: reduce) { .t .zs-grad { animation: none; background-position: 60% 50%; } }
 
-/* Page box: content sits in a centred 1600px column on wide screens; section colours still run edge to edge. */
+/* Hero copy and its bottom row sit in a centred 1600px column; the cans, splash and header keep the full width. */
 .t { --box: 1600px; }
-.t .wrap, .t .hdr-in.wrap { max-width: calc(var(--box) + 2 * var(--zg)); margin-inline: auto; }
 .t .zs-hero { margin-inline: auto; max-width: calc(var(--box) + 2 * var(--zg)); }
 .t .zs-base { left: max(var(--zg), calc((100% - var(--box)) / 2)); right: max(var(--zg), calc((100% - var(--box)) / 2)); }
 
@@ -95,3 +91,7 @@
   .t .zs-h { font-size: min(6vw, 12.5vh); }
   .t .zs-p { font-size: 16px; }
 }
+
+/* Hero: before the first measure the cans have no size, so keep the scene hidden until the stage is ready. */
+.t .zs-stage:not(.ready) :is(.zs-c, .zs-tags, .zs-bean, .zs-sh) { visibility: hidden; }
+
