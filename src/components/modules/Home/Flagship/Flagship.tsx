@@ -12,15 +12,9 @@ import { isStatic } from "@/lib/motion";
 import { flavorHref } from "@/lib/nav";
 import { flyFrame } from "./flyScene";
 
-const CALLOUTS = [
-  { b: "100% arabica", s: "Brazil and Colombia" },
-  { b: "Steeped 18 hours", s: "Never heated" },
-  { b: "12 fl oz can", s: "Endlessly recyclable" },
-];
-
 const d = (s: string) => ({ "--d": s }) as CSSProperties;
 
-/** Black, the can the company is built around. The hero can lands here as you scroll. */
+/** Black, the can the company is built around, on a clean white stage. The hero can lands here as you scroll. */
 export function Flagship() {
   const f = FLAVOR_BY_ID.black;
   const pack = PACKS[1];
@@ -66,12 +60,12 @@ export function Flagship() {
                   <span>cold steep</span>
                 </li>
               </ul>
-              <div className="zf1-notes rv" style={d(".24s")}>
-                <span>Tasting notes</span>
+              <p className="zf1-notes rv" style={d(".24s")}>
+                <b>Tastes like</b>
                 {f.notes.map((n) => (
                   <i key={n}>{n}</i>
                 ))}
-              </div>
+              </p>
               <div className="zf1-buy rv" style={d(".3s")}>
                 <AddPackButton flavor={f} className="zb zf1-add">
                   {(done) => (
@@ -92,26 +86,11 @@ export function Flagship() {
               </p>
             </div>
             <div className="zf1-stage">
-              <span className="zf1-glow" aria-hidden="true" />
-              <svg className="zf1-ring" viewBox="0 0 400 400" aria-hidden="true">
-                <defs>
-                  <path id="zf1-arc" d="M200 200 m-170 0 a170 170 0 1 1 340 0 a170 170 0 1 1 -340 0" />
-                </defs>
-                <circle cx="200" cy="200" r="150" fill="none" stroke="currentColor" strokeWidth="1" opacity=".35" />
-                <text>
-                  <textPath href="#zf1-arc">SMALL BATCH • STEEPED 18 HOURS • AUSTIN, TEXAS • COLD BREW CO. • SMALL BATCH • STEEPED 18 HOURS •</textPath>
-                </text>
-              </svg>
               <i className="zf1-floor" aria-hidden="true" />
               <img className="zf1-can" src={f.img.cut} alt="Tempo Black cold brew can" />
-              <ul className="zf1-call" aria-label="About the can">
-                {CALLOUTS.map((c, i) => (
-                  <li key={c.b} style={{ "--i": i } as CSSProperties}>
-                    <b>{c.b}</b>
-                    <small>{c.s}</small>
-                  </li>
-                ))}
-              </ul>
+              <p className="zf1-cap" aria-hidden="true">
+                Tempo Black <i /> 12 fl oz <i /> Austin, Texas
+              </p>
             </div>
           </article>
         </div>
