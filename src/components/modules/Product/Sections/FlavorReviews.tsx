@@ -15,10 +15,6 @@ export function FlavorReviews({ flavor: f }: { flavor: Flavor }) {
     <section className="xr" id="reviews" aria-labelledby="xr-h">
       <div className="wrap xr-grid">
         <div className="xr-sum rv">
-          <p className="zk">
-            <span className="zk-dot" />
-            Reviews
-          </p>
           <h2 id="xr-h" className="xr-score">
             {f.rating.toFixed(1)}
             <small>/5</small>
