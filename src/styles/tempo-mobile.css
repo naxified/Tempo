@@ -95,3 +95,11 @@
 /* Hero: before the first measure the cans have no size, so keep the scene hidden until the stage is ready. */
 .t .zs-stage:not(.ready) :is(.zs-c, .zs-tags, .zs-bean, .zs-sh) { visibility: hidden; }
 
+
+/* Header: links, logo and cart line up with the hero copy's 1600px column, while the bars behind them stay full width. */
+.t .hdr { overflow-x: clip; }
+.t .hdr-in.wrap, .t .hbar-in.wrap { max-width: calc(var(--box) + 2 * var(--zg)); margin-inline: auto; }
+.t .hdr-in::before { left: calc((100% - 100vw) / 2); right: calc((100% - 100vw) / 2); }
+.t .hdr.oncolor:not(:hover):not(:focus-within) .hdr-in { box-shadow: none; }
+.t .hdr-in::after { content: ""; position: absolute; bottom: 0; height: 1px; left: calc((100% - 100vw) / 2); right: calc((100% - 100vw) / 2); background: rgba(255, 255, 255, .16); opacity: 0; pointer-events: none; }
+.t .hdr.oncolor:not(:hover):not(:focus-within) .hdr-in::after { opacity: 1; }
