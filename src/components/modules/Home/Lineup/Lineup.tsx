@@ -11,10 +11,6 @@ export function Lineup() {
       <div className="wrap">
         <div className="zhead">
           <div>
-            <p className="zk">
-              <span className="zk-dot" />
-              The lineup
-            </p>
             <h2 id="zl6-h" className="zh2">
               Six cans. <em>Three tempos.</em>
             </h2>
