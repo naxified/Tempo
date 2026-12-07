@@ -10,7 +10,7 @@
   background: #FFFFFF; color: var(--tx); font-family: var(--zf); letter-spacing: -0.005em;
 }
 /* white type on colour */
-.t .wrap { max-width: none; padding: 0 var(--zg); }
+.t .wrap { max-width: none; padding-inline: var(--zg); }
 .t :focus-visible { outline-color: var(--hot); }
 /* ---------- header v7: slim store bar, then menu left / stacked logo centre / tools right ----------
    The bar slides away once you scroll (transform only). Over the hero the main row is clear; hovering it turns it white. */
@@ -29,7 +29,7 @@
 .t .hbar-r a:hover { color: #FFFFFF; }
 .t .hdr-in { position: relative; height: 76px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; }
 .t .hdr-in::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, .96); box-shadow: 0 1px 0 rgba(14, 14, 14, .08); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); transition: opacity .35s var(--ez); }
-.t .hdr-in.wrap { padding: 0 var(--zg); }
+.t .hdr-in.wrap { padding-inline: var(--zg); }
 .t .hdr-l { display: flex; align-items: center; min-width: 0; height: 100%; }
 .t .nav { display: flex; align-items: stretch; gap: 30px; height: 100%; }
 .t .nav-dd { display: flex; }

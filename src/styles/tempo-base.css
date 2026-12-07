@@ -21,7 +21,7 @@
 .t p { text-wrap: pretty; }
 .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sr:focus { position: fixed !important; left: 12px; top: 12px; width: auto; height: auto; clip: auto; z-index: 100; background: var(--volt); color: var(--ink); padding: 10px 14px; border-radius: 10px; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--gut); }
 .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .ic-sm { width: 16px; height: 16px; }
 
