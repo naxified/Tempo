@@ -3,14 +3,13 @@ import { Icon } from "@/components/shared/Icon";
 import { LightLogo } from "@/components/shared/Logo";
 import { FLAVORS } from "@/data/flavors";
 import { flavorHref } from "@/lib/nav";
+import { PaymentIcons } from "@/components/shared/PaymentIcons";
 
 const SOCIAL = [
   { label: "Instagram", icon: "instagram" },
   { label: "TikTok", icon: "tiktok" },
   { label: "YouTube", icon: "youtube" },
 ] as const;
-
-const PAY = ["VISA", "MC", "AMEX", "PayPal", "Apple Pay", "Shop Pay"];
 
 /** Dark footer with the giant TEMPO word behind the legal row. */
 export function Footer() {
@@ -84,11 +83,7 @@ export function Footer() {
             <a href="#">Terms</a>
             <a href="#">Accessibility</a>
           </nav>
-          <div className="pay" aria-label="Accepted payments">
-            {PAY.map((p) => (
-              <span key={p}>{p}</span>
-            ))}
-          </div>
+          <PaymentIcons />
         </div>
         <p className="concept">Design concept by Naxified. Tempo is a fictional brand; products, prices, nutrition and reviews are sample content.</p>
       </div>
