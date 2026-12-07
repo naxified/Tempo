@@ -101,10 +101,6 @@ export function Hero() {
         </ul>
 
         <div className="zs-hero wrap">
-          <p className="zk zs-in" style={{ "--d": ".05s" } as CSSProperties}>
-            <span className="zk-dot" />
-            Cold brew coffee · Steeped 18 hours
-          </p>
           <h1 className="zs-h">
             <span className="zl">
               <span style={{ "--d": ".12s" } as CSSProperties}>Slow coffee</span>
