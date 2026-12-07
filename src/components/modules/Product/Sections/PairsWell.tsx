@@ -12,10 +12,6 @@ export function PairsWell({ flavor, onOpen }: { flavor: Flavor; onOpen: (id: Fla
       <div className="wrap">
         <div className="zhead">
           <div className="rv">
-            <p className="zk">
-              <span className="zk-dot" />
-              Keep the fridge interesting
-            </p>
             <h2 id="xm-h" className="zh2">
               Pairs well <em>with.</em>
             </h2>
