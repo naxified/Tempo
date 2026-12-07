@@ -41,10 +41,6 @@ export function Offer() {
           <img className="zo-sp" src={f.img.splash} alt="" aria-hidden="true" loading="lazy" />
           <img className="zo-can" src={f.img.cut} alt="" aria-hidden="true" loading="lazy" />
           <div className="zo-copy">
-            <p className="zk">
-              <span className="zk-dot" />
-              First box offer
-            </p>
             <h2 id="zo-h" className="zh2">
               25% off <em>your first box.</em>
             </h2>
