@@ -9,10 +9,6 @@ export function Serves({ flavor: f }: { flavor: Flavor }) {
       <div className="wrap">
         <div className="zhead">
           <div className="rv">
-            <p className="zk">
-              <span className="zk-dot" />
-              How to drink it
-            </p>
             <h2 id="xs-h" className="zh2">
               Three ways <em>with {f.name}.</em>
             </h2>
