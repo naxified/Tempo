@@ -115,3 +115,5 @@
 .t .wrap:not(.hdr-in):not(.hbar-in):not(.zs-hero) { padding-inline: max(var(--zg), calc((100% - var(--box)) / 2)); }
 .t .zm-clock { left: max(var(--zg), calc((100% - var(--box)) / 2)); }
 .t .zm-steps { right: max(var(--zg), calc((100% - var(--box)) / 2)); }
+/* Shop menu: the white panel runs edge to edge like the bar above it, its cans stay on the 1600px column. */
+.t .mega { left: calc((100% - 100vw) / 2); right: calc((100% - 100vw) / 2); }
