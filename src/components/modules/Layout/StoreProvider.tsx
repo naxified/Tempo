@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { addLine, bumpLine, cartCount, cartSubtotal, cleanCart, removeLine } from "@/lib/cartLines";
+import { getLenis } from "@/lib/smoothScroll";
 import { load, save } from "@/lib/storage";
 import type { AddOptions, CartLine } from "@/types/cart.types";
 import type { FlavorId } from "@/types/flavor.types";
@@ -111,9 +112,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanel(null);
     const prev = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
+    getLenis()?.stop();
     window.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.style.overflow = prev;
+      getLenis()?.start();
       window.removeEventListener("keydown", onKey);
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
