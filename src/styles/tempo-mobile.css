@@ -104,7 +104,6 @@
 
 
 /* Header: links, logo and cart line up with the hero copy's 1600px column, while the bars behind them stay full width. */
-.t .hdr { overflow-x: clip; }
 .t .hdr-in.wrap, .t .hbar-in.wrap { max-width: calc(var(--box) + 2 * var(--zg)); margin-inline: auto; }
 .t .hdr-in::before { left: calc((100% - 100vw) / 2); right: calc((100% - 100vw) / 2); }
 .t .hdr.oncolor:not(:hover):not(:focus-within) .hdr-in { box-shadow: none; }
