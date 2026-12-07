@@ -51,10 +51,6 @@ export function CheckoutView() {
   return (
     <>
       <div className="pg-head">
-        <p className="zk">
-          <span className="zk-dot" />
-          Checkout
-        </p>
         <h1>Almost cold.</h1>
         <p>Canned the same day it is steeped and shipped cold. Shipping is free over {money(FREE_SHIP)} and on every Fridge Club box.</p>
       </div>
