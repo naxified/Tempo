@@ -110,3 +110,8 @@
 .t .hdr.oncolor:not(:hover):not(:focus-within) .hdr-in { box-shadow: none; }
 .t .hdr-in::after { content: ""; position: absolute; bottom: 0; height: 1px; left: calc((100% - 100vw) / 2); right: calc((100% - 100vw) / 2); background: rgba(255, 255, 255, .16); opacity: 0; pointer-events: none; }
 .t .hdr.oncolor:not(:hover):not(:focus-within) .hdr-in::after { opacity: 1; }
+
+/* Sections: backgrounds stay edge to edge, while every section's content lines up on the same 1600px column as the nav and hero copy. */
+.t .wrap:not(.hdr-in):not(.hbar-in):not(.zs-hero) { padding-inline: max(var(--zg), calc((100% - var(--box)) / 2)); }
+.t .zm-clock { left: max(var(--zg), calc((100% - var(--box)) / 2)); }
+.t .zm-steps { right: max(var(--zg), calc((100% - var(--box)) / 2)); }
