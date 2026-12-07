@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Icon } from "@/components/shared/Icon";
 import { FLAVORS, PACKS } from "@/data/flavors";
 import { TEMPOS } from "@/data/tempos";
@@ -13,6 +13,29 @@ import { flavorHref } from "@/lib/nav";
 /** Three sticky tempo cards; each one shrinks and dims a little as the next slides over it. */
 export function TempoStack() {
   const stack = useRef<HTMLDivElement>(null);
+
+  // A card taller than the screen (phones) pins higher up, so its bottom and its cans can still be read.
+  useEffect(() => {
+    const el = stack.current;
+    if (!el) return;
+    const fit = () => {
+      const H = window.innerHeight || 800;
+      el.querySelectorAll<HTMLElement>(":scope > .zt-card").forEach((card) => {
+        card.style.top = "";
+        const slot = parseFloat(getComputedStyle(card).top) || 0;
+        const room = H - card.offsetHeight - 12;
+        if (room < slot) card.style.top = `${Math.round(room)}px`;
+      });
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    window.addEventListener("resize", fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, []);
 
   useScrollFrame(() => {
     const el = stack.current;

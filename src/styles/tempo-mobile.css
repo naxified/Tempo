@@ -36,6 +36,13 @@
   .t .zt-cans:has(> :nth-child(3)) .zt-c > svg { display: none; }
 }
 
+/* Tempo stack: a short run of empty space after the last card lets it settle in its slot too, before all three leave together. */
+.t .zt-stack::after { content: ""; display: block; height: 32svh; }
+.z.static .zt-stack::after { display: none; }
+/* Each card keeps its peek offset in its bottom margin, so the three leave as one pile instead of snapping together. */
+.t .zt-card { margin-bottom: calc(36px + (2 - var(--i)) * 26px); }
+@media (max-width: 760px) { .t .zt-card { margin-bottom: calc(20px + (2 - var(--i)) * 16px); } }
+
 /* Reviewer portraits in the review rows. */
 .t .zq-face { width: 40px; height: 40px; flex: none; border-radius: 50%; object-fit: cover; background: var(--g2, #E4E2DE); }
 
