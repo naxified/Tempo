@@ -62,10 +62,6 @@ export function TempoStack() {
       <div className="wrap">
         <div className="zhead">
           <div>
-            <p className="zk">
-              <span className="zk-dot" />
-              Find your tempo
-            </p>
             <h2 id="zt-h" className="zh2">
               How fast is <em>your day?</em>
             </h2>
