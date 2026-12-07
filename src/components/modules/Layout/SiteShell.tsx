@@ -6,6 +6,7 @@ import { CartDrawer } from "./CartDrawer";
 import { Header } from "./Header";
 import { MobileMenu } from "./MobileMenu";
 import { SearchPanel } from "./SearchPanel";
+import { SmoothScroll } from "./SmoothScroll";
 import { StoreProvider } from "./StoreProvider";
 import { Toast } from "./Toast";
 
@@ -30,6 +31,7 @@ export function SiteShell({ children, footer }: { children: ReactNode; footer: R
         <MobileMenu />
         <Toast />
         <Reveal />
+        <SmoothScroll />
       </div>
     </StoreProvider>
   );

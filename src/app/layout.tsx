@@ -4,6 +4,7 @@ import "@/styles/tempo-base.css";
 import "@/styles/tempo.css";
 import "@/styles/tempo-pages.css";
 import "@/styles/tempo-mobile.css";
+import "lenis/dist/lenis.css";
 import { Footer } from "@/components/modules/Layout/Footer";
 import { SiteShell } from "@/components/modules/Layout/SiteShell";
 import { brand, display, labelMono, mono, sans } from "@/lib/fonts";
