@@ -66,10 +66,6 @@ export function Method() {
     <section className="zm" id="made" ref={section} aria-labelledby="zm-h">
       <div className="zm-stage">
         <div className="zm-top wrap">
-          <p className="zk">
-            <span className="zk-dot" />
-            The 18-hour method
-          </p>
           <h2 id="zm-h" className="zh2">
             Eighteen hours. <em>Zero heat.</em>
           </h2>
