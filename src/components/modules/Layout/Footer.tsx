@@ -4,6 +4,7 @@ import { LightLogo } from "@/components/shared/Logo";
 import { FLAVORS } from "@/data/flavors";
 import { flavorHref } from "@/lib/nav";
 import { PaymentIcons } from "@/components/shared/PaymentIcons";
+import { FooterWord } from "./FooterWord";
 
 const SOCIAL = [
   { label: "Instagram", icon: "instagram" },
@@ -11,7 +12,7 @@ const SOCIAL = [
   { label: "YouTube", icon: "youtube" },
 ] as const;
 
-/** Dark footer with the giant TEMPO word behind the legal row. */
+/** Dark footer with the giant TEMPO word, a window onto the brew, above the legal row. */
 export function Footer() {
   return (
     <footer className="ftr">
@@ -73,9 +74,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="ftr-word" aria-hidden="true">
-          TEMPO
-        </div>
+        <FooterWord />
         <div className="ftr-bot">
           <span>© 2026 Tempo Cold Brew Co.</span>
           <nav aria-label="Legal">

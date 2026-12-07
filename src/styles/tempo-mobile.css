@@ -63,3 +63,21 @@
 .t .pay li { width: 46px; height: 30px; display: grid; place-items: center; border-radius: 6px; background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
 .t .pay li.pay-amex { background: #1F72CD; }
 .t .pay svg { display: block; }
+
+/* Footer word as a window: the montage sits under a dark sheet, and the white letters let it through (darken keeps the darker of the two). */
+.t .ftr-reel { position: relative; isolation: isolate; overflow: hidden; color: #FFFFFF; }
+.t .ftr-cut { position: relative; z-index: 1; display: block; padding: .05em 0; background: #0E0E0E; color: #FFFFFF; mix-blend-mode: darken; }
+.t .ftr-shots { position: absolute; inset: 0; background: var(--hot); opacity: .88; }
+.t .ftr-shots > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.t .ftr-shots > :first-child { opacity: 1; }
+.t .ftr-reel.on .ftr-shots > * { animation: ftrCut calc(var(--n) * 1.8s) linear infinite; animation-delay: calc(var(--k) * 1.8s); }
+@keyframes ftrCut {
+  0% { opacity: 0; transform: scale(1.14); }
+  2% { opacity: 1; }
+  12.5% { opacity: 1; }
+  15% { opacity: 0; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t .ftr-reel.on .ftr-shots > * { animation: none; }
+}
