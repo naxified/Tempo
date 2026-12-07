@@ -106,7 +106,9 @@ export function Hero() {
               <span style={{ "--d": ".12s" } as CSSProperties}>Slow coffee</span>
             </span>
             <span className="zl">
-              <span style={{ "--d": ".22s" } as CSSProperties}>for fast days.</span>
+              <span style={{ "--d": ".22s" } as CSSProperties}>
+                for <em className="zs-grad">fast days.</em>
+              </span>
             </span>
           </h1>
           <p className="zs-p zs-in" style={{ "--d": ".4s" } as CSSProperties}>
