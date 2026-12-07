@@ -28,10 +28,6 @@ export function Words() {
   return (
     <section className="zw" ref={box} aria-labelledby="zw-h">
       <div className="wrap">
-        <p className="zk">
-          <span className="zk-dot" />
-          What&apos;s inside Black
-        </p>
         <h2 id="zw-h" className="zw-h">
           {WORDS.map((w, i) => (
             <span key={w} className={`zw-w ${i < lit ? "on" : ""}`}>
