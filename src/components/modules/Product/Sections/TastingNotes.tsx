@@ -8,10 +8,6 @@ export function TastingNotes({ flavor: f }: { flavor: Flavor }) {
     <section className="xn" aria-labelledby="xn-h">
       <div className="wrap xn-in">
         <div className="xn-copy rv">
-          <p className="zk">
-            <span className="zk-dot" />
-            Tastes like
-          </p>
           <h2 id="xn-h" className="sr">
             Tasting notes
           </h2>
