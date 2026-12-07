@@ -74,10 +74,6 @@ export function FridgeClub() {
       <div className="wrap">
         <div className="zclub-box">
           <div className="zclub-l">
-            <p className="zk">
-              <span className="zk-dot" />
-              The Fridge Club
-            </p>
             <h2 id="zclub-h" className="zh2">
               Stock the fridge. <em>Save 20%.</em>
             </h2>
