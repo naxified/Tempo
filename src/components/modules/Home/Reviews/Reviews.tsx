@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { Stars } from "@/components/shared/Stars";
 import { FLAVOR_BY_ID } from "@/data/flavors";
 import { QUOTES } from "@/data/quotes";
@@ -37,9 +36,7 @@ export function Reviews() {
                     <Stars />
                     <blockquote>“{q.text}”</blockquote>
                     <figcaption>
-                      <span className="zq-can" style={{ "--c": f.sbg } as CSSProperties}>
-                        <img src={f.img.cut} alt="" />
-                      </span>
+                      <img className="zq-face" src={q.face} alt="" width={40} height={40} loading="lazy" />
                       <span>
                         <b>{q.name}</b>
                         <small>

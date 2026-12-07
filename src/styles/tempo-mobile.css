@@ -54,3 +54,6 @@
   .t .zt-cans:has(> :nth-child(3)) .zt-c { padding-right: 12px; }
   .t .zt-cans:has(> :nth-child(3)) .zt-c > svg { display: none; }
 }
+
+/* Reviewer portraits in the review rows. */
+.t .zq-face { width: 40px; height: 40px; flex: none; border-radius: 50%; object-fit: cover; background: var(--g2, #E4E2DE); }
