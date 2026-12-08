@@ -116,13 +116,3 @@
 .t .zm-steps { right: max(var(--zg), calc((100% - var(--box)) / 2)); }
 /* Shop menu: the white panel runs edge to edge like the bar above it, its cans stay on the 1600px column. */
 .t .mega { left: calc((100% - 100vw) / 2); right: calc((100% - 100vw) / 2); }
-
-/* Flagship: near the end of the section's scroll a cold brew splash bursts up behind the can (drawn live on a canvas) and beans fly out of it. */
-.t .zf1-stage { --sp: 0; --e: calc(1 - (1 - var(--sp)) * (1 - var(--sp))); container-type: size; }
-.t .zf1-splash { position: absolute; left: -12%; right: -12%; top: -10%; bottom: 0; width: 124%; height: 110%; z-index: 0; pointer-events: none; }
-.t .zf1-can { z-index: 2; }
-.t .zf1-floor { z-index: 1; opacity: calc(1 - var(--sp)); }
-.t .zf1-bean { position: absolute; left: 50%; top: 62%; z-index: 1; width: calc(var(--bs) * 100%); height: auto; max-width: none; pointer-events: none;
-  opacity: calc(var(--sp) * 2.5); filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .35));
-  transform: translate(-50%, -50%) translate(calc(var(--bx) * var(--e) * 100cqw), calc(var(--by) * var(--e) * 100cqh)) rotate(calc(var(--br) * var(--e))) scale(calc(.4 + .6 * var(--e))); }
-.t .zf1-bean.front { z-index: 3; }

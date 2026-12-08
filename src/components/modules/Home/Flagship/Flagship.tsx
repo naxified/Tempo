@@ -8,22 +8,11 @@ import { Stars } from "@/components/shared/Stars";
 import { FLAVOR_BY_ID, PACKS } from "@/data/flavors";
 import { useScrollFrame } from "@/hooks/useScrollFrame";
 import { money, money2 } from "@/lib/money";
-import { clamp01, isStatic } from "@/lib/motion";
+import { isStatic } from "@/lib/motion";
 import { flavorHref } from "@/lib/nav";
 import { flyFrame } from "./flyScene";
-import { drawSplash } from "./splashScene";
 
 const d = (s: string) => ({ "--d": s }) as CSSProperties;
-
-/** Beans thrown out from behind the can as the splash bursts: end offset (in stage widths/heights), size, spin. */
-const BURST = [
-  { n: 1, x: -0.36, y: -0.3, s: 0.09, r: -40 },
-  { n: 4, x: 0.34, y: -0.36, s: 0.08, r: 60, front: true },
-  { n: 6, x: -0.42, y: 0.08, s: 0.07, r: 120 },
-  { n: 8, x: 0.4, y: 0.12, s: 0.1, r: -80, front: true },
-  { n: 3, x: -0.22, y: -0.42, s: 0.06, r: 30 },
-  { n: 9, x: 0.2, y: 0.3, s: 0.07, r: 150 },
-];
 
 /** Black, the can the company is built around, on a clean white stage. The hero can lands here as you scroll. */
 export function Flagship() {
@@ -31,23 +20,9 @@ export function Flagship() {
   const pack = PACKS[1];
   const card = useRef<HTMLElement>(null);
   const fly = useRef<HTMLImageElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const splash = useRef<HTMLCanvasElement>(null);
 
-  useScrollFrame((now) => {
+  useScrollFrame(() => {
     if (card.current && fly.current) flyFrame(card.current, fly.current, isStatic());
-    // The splash bursts in the last part of the section's scroll: from when the stage reaches the middle of the screen until its top nears the header.
-    const st = stage.current;
-    if (!st) return;
-    const H = window.innerHeight || 800;
-    const r = st.getBoundingClientRect();
-    const still = isStatic();
-    const sp = still ? 1 : clamp01((H * 0.62 - r.top) / (H * 0.5));
-    st.style.setProperty("--sp", sp.toFixed(3));
-    const seen = r.bottom > 0 && r.top < H;
-    if (splash.current && seen) drawSplash(splash.current, sp, still ? 0 : now / 1000);
-    // Keep the crown rippling while the burst is on screen.
-    return seen && sp > 0 && !still;
   });
 
   return (
@@ -106,19 +81,7 @@ export function Flagship() {
                 <b>{f.rating.toFixed(1)}</b> from {f.reviews.toLocaleString("en-US")} reviews · {money2(pack.price / pack.id)} a can
               </p>
             </div>
-            <div className="zf1-stage" ref={stage}>
-              <canvas className="zf1-splash" ref={splash} aria-hidden="true" />
-              {BURST.map((b, i) => (
-                <img
-                  key={i}
-                  className={b.front ? "zf1-bean front" : "zf1-bean"}
-                  src={`/images/beans/bean-${b.n}.webp`}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  style={{ "--bx": b.x, "--by": b.y, "--bs": b.s, "--br": `${b.r}deg` } as CSSProperties}
-                />
-              ))}
+            <div className="zf1-stage">
               <i className="zf1-floor" aria-hidden="true" />
               <img className="zf1-can" src={f.img.cut} alt="Tempo Black cold brew can" />
             </div>
