@@ -8,11 +8,24 @@ import { Stars } from "@/components/shared/Stars";
 import { FLAVOR_BY_ID, PACKS } from "@/data/flavors";
 import { useScrollFrame } from "@/hooks/useScrollFrame";
 import { money, money2 } from "@/lib/money";
-import { isStatic } from "@/lib/motion";
+import { clamp01, isStatic } from "@/lib/motion";
 import { flavorHref } from "@/lib/nav";
 import { flyFrame } from "./flyScene";
 
 const d = (s: string) => ({ "--d": s }) as CSSProperties;
+
+/** The coffee splash behind the can, served as a 1200px copy from the image optimizer. */
+const SPLASH = `/_next/image?url=${encodeURIComponent("/images/splash/black.jpg")}&w=1200&q=75`;
+
+/** Beans thrown out from behind the can as the splash opens: end offset (in stage widths/heights), size, spin. */
+const BURST = [
+  { n: 1, x: -0.36, y: -0.3, s: 0.09, r: -40 },
+  { n: 4, x: 0.34, y: -0.36, s: 0.08, r: 60, front: true },
+  { n: 6, x: -0.42, y: 0.08, s: 0.07, r: 120 },
+  { n: 8, x: 0.4, y: 0.12, s: 0.1, r: -80, front: true },
+  { n: 3, x: -0.22, y: -0.42, s: 0.06, r: 30 },
+  { n: 9, x: 0.2, y: 0.3, s: 0.07, r: 150 },
+];
 
 /** Black, the can the company is built around, on a clean white stage. The hero can lands here as you scroll. */
 export function Flagship() {
@@ -20,9 +33,17 @@ export function Flagship() {
   const pack = PACKS[1];
   const card = useRef<HTMLElement>(null);
   const fly = useRef<HTMLImageElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
 
   useScrollFrame(() => {
     if (card.current && fly.current) flyFrame(card.current, fly.current, isStatic());
+    // The splash opens and the beans fly out while the stage scrolls from the bottom of the screen to its middle.
+    const st = stage.current;
+    if (!st) return;
+    const H = window.innerHeight || 800;
+    const r = st.getBoundingClientRect();
+    const sp = isStatic() ? 1 : clamp01((H - r.top) / (H * 0.75));
+    st.style.setProperty("--sp", sp.toFixed(3));
   });
 
   return (
@@ -81,7 +102,21 @@ export function Flagship() {
                 <b>{f.rating.toFixed(1)}</b> from {f.reviews.toLocaleString("en-US")} reviews · {money2(pack.price / pack.id)} a can
               </p>
             </div>
-            <div className="zf1-stage">
+            <div className="zf1-stage" ref={stage}>
+              <div className="zf1-burst" aria-hidden="true">
+                <img src={SPLASH} alt="" loading="lazy" />
+              </div>
+              {BURST.map((b, i) => (
+                <img
+                  key={i}
+                  className={b.front ? "zf1-bean front" : "zf1-bean"}
+                  src={`/images/beans/bean-${b.n}.webp`}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  style={{ "--bx": b.x, "--by": b.y, "--bs": b.s, "--br": `${b.r}deg` } as CSSProperties}
+                />
+              ))}
               <i className="zf1-floor" aria-hidden="true" />
               <img className="zf1-can" src={f.img.cut} alt="Tempo Black cold brew can" />
             </div>
