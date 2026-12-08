@@ -84,9 +84,6 @@ export function Flagship() {
             <div className="zf1-stage">
               <i className="zf1-floor" aria-hidden="true" />
               <img className="zf1-can" src={f.img.cut} alt="Tempo Black cold brew can" />
-              <p className="zf1-cap" aria-hidden="true">
-                Tempo Black <i /> 12 fl oz <i /> Austin, Texas
-              </p>
             </div>
           </article>
         </div>
