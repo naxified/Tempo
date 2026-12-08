@@ -11,13 +11,11 @@ import { money, money2 } from "@/lib/money";
 import { clamp01, isStatic } from "@/lib/motion";
 import { flavorHref } from "@/lib/nav";
 import { flyFrame } from "./flyScene";
+import { drawSplash } from "./splashScene";
 
 const d = (s: string) => ({ "--d": s }) as CSSProperties;
 
-/** The coffee splash behind the can, served as a 1200px copy from the image optimizer. */
-const SPLASH = `/_next/image?url=${encodeURIComponent("/images/splash/black.jpg")}&w=1200&q=75`;
-
-/** Beans thrown out from behind the can as the splash opens: end offset (in stage widths/heights), size, spin. */
+/** Beans thrown out from behind the can as the splash bursts: end offset (in stage widths/heights), size, spin. */
 const BURST = [
   { n: 1, x: -0.36, y: -0.3, s: 0.09, r: -40 },
   { n: 4, x: 0.34, y: -0.36, s: 0.08, r: 60, front: true },
@@ -34,16 +32,22 @@ export function Flagship() {
   const card = useRef<HTMLElement>(null);
   const fly = useRef<HTMLImageElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const splash = useRef<HTMLCanvasElement>(null);
 
-  useScrollFrame(() => {
+  useScrollFrame((now) => {
     if (card.current && fly.current) flyFrame(card.current, fly.current, isStatic());
-    // The splash opens and the beans fly out while the stage scrolls from the bottom of the screen to its middle.
+    // The splash bursts in the last part of the section's scroll: from when the stage reaches the middle of the screen until its top nears the header.
     const st = stage.current;
     if (!st) return;
     const H = window.innerHeight || 800;
     const r = st.getBoundingClientRect();
-    const sp = isStatic() ? 1 : clamp01((H - r.top) / (H * 0.75));
+    const still = isStatic();
+    const sp = still ? 1 : clamp01((H * 0.62 - r.top) / (H * 0.5));
     st.style.setProperty("--sp", sp.toFixed(3));
+    const seen = r.bottom > 0 && r.top < H;
+    if (splash.current && seen) drawSplash(splash.current, sp, still ? 0 : now / 1000);
+    // Keep the crown rippling while the burst is on screen.
+    return seen && sp > 0 && !still;
   });
 
   return (
@@ -103,9 +107,7 @@ export function Flagship() {
               </p>
             </div>
             <div className="zf1-stage" ref={stage}>
-              <div className="zf1-burst" aria-hidden="true">
-                <img src={SPLASH} alt="" loading="lazy" />
-              </div>
+              <canvas className="zf1-splash" ref={splash} aria-hidden="true" />
               {BURST.map((b, i) => (
                 <img
                   key={i}
